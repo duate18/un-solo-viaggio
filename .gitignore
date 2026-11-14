@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+*.log
+.env
+# copia del mockup con il gancio per i test: si ricrea con build_test.py, non si consegna
+mockup/tools/out_test.html
+# schermate di prova
+mockup/tools/shots*/

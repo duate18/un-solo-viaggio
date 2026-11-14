@@ -1,0 +1,11 @@
+[
+ {"name":"a_conferma","js":"const T=window.__t;T.goTo(2,true);document.querySelector('#trayPatient [data-act=\"p-confirm\"]').click();T.ui.view='patient';T.renderAll()","clip":"#phPatient"},
+ {"name":"b_sheet","js":"const T=window.__t;document.querySelector('#trayPatient [data-act=\"share-open\"]').click()","clip":"#phPatient"},
+ {"name":"c_call1","js":"const T=window.__t;T.goTo(3,true);document.querySelector('#trayPatient [data-act=\"channel\"]').click();document.querySelector('[data-act=\"time\"][data-k=\"1\"]').click()","clip":"#phPatient"},
+ {"name":"d_callask","js":"const T=window.__t;document.querySelector('#trayPatient .key[data-k=\"cancel\"]').click()","clip":"#phPatient"},
+ {"name":"e_msgask","js":"const T=window.__t;T.goTo(3,true);document.querySelector('[data-act=\"time\"][data-k=\"1\"]').click();document.querySelector('#trayPatient [data-act=\"reply\"][data-k=\"cancel\"]').click()","clip":"#phPatient"},
+ {"name":"f_live1","js":"const T=window.__t;T.goTo(3,true);T.ACT.time(3);T.ACT.liveArrive();T.ACT.liveDone('PRE');T.renderAll()","clip":"#phPatient"},
+ {"name":"g_live_anna","js":"const T=window.__t;T.ui.phone='care';T.ui.view='care';T.renderAll()","clip":"#phCare"},
+ {"name":"h_console_live","js":"const T=window.__t;T.ui.view='console';T.ui.req='maria';T.ui.tab='req';T.renderAll()","clip":"#console"},
+ {"name":"i_live_end","js":"const T=window.__t;T.ACT.liveDone('ECG');T.ACT.liveDone('CAR');T.ACT.liveEnd();T.ui.phone='patient';T.ui.view='patient';T.renderAll()","clip":"#phPatient"}
+]

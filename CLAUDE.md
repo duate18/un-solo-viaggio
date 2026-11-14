@@ -1,0 +1,79 @@
+# Un solo viaggio: contesto per Claude
+
+Leggi questo file prima di toccare qualcosa. Poi `docs/Stato-candidatura.md` per lo stato dettagliato e le decisioni prese.
+
+## Il progetto in breve
+
+Candidatura in squadra di due persone alla **Polimedica Digital Health Challenge 2026** (Polimedica è un poliambulatorio accreditato SSN a Melfi, in Basilicata). Premio: 1.000 € lordi al miglior progetto; la commissione può anche non assegnarlo. **Scadenza: 31 dicembre 2026, ore 24.00**, a challenge1@polimedica.net (o sulla piattaforma indicata).
+
+**«Un solo viaggio»** è un servizio **non clinico** che mette insieme in una giornata le prestazioni *già prescritte* di una persona che viene da lontano:
+- la persona (o un familiare) scrive su WhatsApp o chiama; l'operatore apre la console, il sistema propone la giornata con meno viaggi (agenda e regole della struttura; il tempo di viaggio serve solo per l'ora di partenza consigliata, le ore di guida e per capire se un posto liberato è raggiungibile), l'operatore approva;
+- la persona conferma con un tocco; riceve la scheda «Prima di venire» e i promemoria (confermo / sposto / annullo), anche come telefonata automatica a tasti 1-2-3;
+- il familiare (nel mockup, Anna per Maria) vede date e orari solo se la persona lo autorizza, per ambito, revocabile; la «giornata in diretta» ha un consenso a parte;
+- ogni annullamento libera un posto per la lista d'attesa condivisa; la vista «Dove manca un posto» dice all'operatore dove un posto in più toglierebbe viaggi (non apre posti, non scrive nell'agenda);
+- la mattina stessa «Sono in ritardo» mostra che cosa slitta; decide l'accettazione.
+
+Idea collegata: una sezione «Un solo viaggio» sul sito di Polimedica (voce del menu o pagina collegata da Prenotazioni e Contatti). Sta solo nella scheda e nel pitch, **non** nel mockup.
+
+## Regole del bando che non si possono sbagliare
+
+(Regolamento e allegati sono di Polimedica e non stanno in questo repository: si scaricano dal sito della Challenge.)
+- **Vietati** dati personali o sanitari reali, diagnosi, triage, prescrizioni, interpretazione di esami, qualunque funzione da dispositivo medico. Cause di esclusione: candidatura tardiva o incompleta, dati reali, funzioni cliniche, dichiarazioni false o fuorvianti, violazioni di diritti o licenze (art. 14).
+- L'uso significativo di AI e di componenti di terzi va **dichiarato nella scheda** (sezione 12; art. 15). I partecipanti rispondono dell'originalità.
+- I diritti restano ai partecipanti; Polimedica può valutare, conservare, presentare internamente e citare titolo, nomi e sintesi non riservata; ogni uso operativo richiede un accordo scritto separato (art. 11). Polimedica non è obbligata a realizzare nulla.
+- La candidatura è: scheda (Allegato A) + mockup/demo/video + dichiarazione di originalità e di non uso di dati reali. L'iscrizione è a parte (Allegato B firmato, documento, CV breve, accettazione del Regolamento, Allegato C firmato).
+- Criteri (110 punti): bisogno 15, qualità della soluzione 15, orientamento al paziente 15, fattibilità 10, innovazione 15, sicurezza/privacy/perimetro sanitario 10, presentazione e mockup (con il pitch) 10, sviluppo futuro 20.
+
+## Regole di lavoro concordate finora
+
+Sono le scelte fatte dal primo partecipante: chi lavora sul repository può cambiarle, ma dichiaralo.
+- **Lingua e tono:** italiano, informale con il «tu», risposte brevi e concrete.
+- **Mai** mandare email o messaggi a Polimedica e **mai** presentare la candidatura al posto dei partecipanti: iscrizione e invio li fanno loro.
+- **Niente dati reali**, niente funzioni cliniche. I dati del mockup sono tutti inventati.
+- **Niente logo** e niente nome, marchio, foto o testo di Polimedica o di terzi nel mockup. Non costruire una pagina che imiti polimedica.net: il mockup si ispira alla struttura, non copia nulla.
+- **Non copiare** design, testi, marchi o codice di altri servizi: se ci si ispira a uno schema (conferma con le date, telefonata a tasti, stato condiviso) lo si rifà da zero e lo si dichiara nella sezione 12 della scheda.
+- **Prima di cambiare la scheda o il mockup, chiedere.** La scheda si rivede a mano: le riscritture si propongono come suggerimenti, non si impongono. I fatti dichiarati dai partecipanti si scrivono direttamente.
+- **Nessuna fascia vistosa «Mockup dimostrativo»**; l'avviso che i dati sono inventati sta nel piè di pagina e nella scheda. La seconda fascia del piè di pagina ha una sola frase.
+- **Grafica:** un solo tema chiaro; blu #1C5DA0 e arancione #FF6C31; niente ombre, angoli a 3 px; niente verdi acqua (tonalità tra 150° e 195°); sull'arancione testo scuro; contrasti WCAG (4,5 per il testo, 3 per i controlli).
+- **Il repository è privato e senza licenza.** Non aggiungere LICENSE, non renderlo pubblico e non metterci dati personali (email, telefono, CV, documenti, firme) senza decisione dei due partecipanti.
+- **Il tempo di viaggio** si descrive sempre così: serve per l'ora di partenza consigliata, per le ore di guida e per capire se un posto liberato è raggiungibile in tempo; non decide quale giornata si propone.
+- Le citazioni di dati esterni vanno nella scheda con la fonte; per le cifre dei fornitori si preferiscono studi (vedi `docs/Ricerca-servizi-simili.md`).
+
+## Stato al 14 novembre 2026
+
+- **Mockup versione 14** (`mockup/Un-solo-viaggio_mockup.html`, circa 249 KB): conferma con le date, domanda prima di annullare, telefonata automatica a tasti con «Ascolta» (solo se il dispositivo ha una voce italiana locale), giornata in diretta con consenso a parte, giorni festivi esclusi dalle date proposte. Provato con prove automatiche, a 1440, 820, 600 e 390 px, su 18 date di apertura.
+- **Scheda** (Allegato A): vive come documento su claude.ai; qui c'è una copia PDF del 14 novembre (revisione 105). Nel documento ci sono **18 suggerimenti ancora da accettare o respingere**: 6 del 12 novembre (frase sull'Asl Napoli 3 Sud e Robo-Cup, fonti, dichiarazione di originalità, due frasi della sezione 13) e 12 del 14 novembre per la versione 14. Quindi la copia PDF non li contiene. La sezione 3 è a 1.474 caratteri su 1.500: non aggiungere nulla.
+- **Pitch**: `docs/Pitch.md`, 319 parole, poco meno di 2 minuti e mezzo. Non registrato.
+- **PDF illustrato**: fermo alla versione 12 del mockup (17 pagine). Va rifatto o tenuto così.
+- **Punteggio** stimato da chi ha scritto (quindi ottimista): circa 80 su 110; punti deboli: innovazione, presentazione, sviluppo futuro.
+
+## Da fare a cura dei partecipanti (non di Claude)
+
+Compilare nella scheda nome, email, telefono, corso ed ente del secondo partecipante e indicare il referente unico e come si divide il premio; mettere le due firme (sezione 11); inserire il link al mockup nella sezione 10; rileggere tutta la scheda (la sezione 12 dice che l'hanno rivista e ne rispondono); decidere i suggerimenti ancora aperti e la formula su cosa fanno dopo il premio; CV brevi; registrare il pitch se vogliono; iscrizione (a fine lavoro) e invio.
+
+Domande aperte per Polimedica, da girare a challenge1@polimedica.net: come si compila l'Allegato B per una squadra; se la struttura rientra nel DL 73/2024 e nel CUP regionale (la scheda cita la ricetta SSN).
+
+Ritocchi al mockup proposti e **non approvati**: riepilogo fisso in alto sul telefono, pulsante per il testo più grande.
+
+## Come è fatto il mockup
+
+- **Un solo file HTML** con CSS e JavaScript leggibili, nessuna libreria, nessun servizio in rete. Il carattere («Viaggio Sans», Carlito modificato, licenza SIL OFL 1.1) è incorporato in base64; avviso e licenza stanno in testa al CSS e in `mockup/FONT-LICENSE.txt`. Non togliere né accorciare l'avviso.
+- **Si modifica `mockup/src/dev.html`** (senza il carattere) e si ricostruisce con `python3 mockup/tools/build.py`: lo script prende i due blocchi del carattere dal file già costruito. Non modificare a mano il file costruito.
+- Il codice è una funzione che si esegue subito (IIFE). Pezzi principali: `S` (stato di Maria e della richiesta), `OT` (orologio simulato), `ui` (interfaccia), `ACT` (azioni), `SCENES` (le 7 scene del percorso guidato), `WD` (giorni lavorativi a partire da domani, senza i festivi), `TODAY`, `fLong` (formato delle date), `REM` (i promemoria), `REPLY` (le risposte). Le date sono sempre relative al giorno in cui si apre il file: provarle con date di apertura diverse.
+- **Prove:** `python3 mockup/tools/build_test.py` crea `out_test.html` con il gancio `window.__t`; poi `node run.mjs out_test.html test1.js 1440 900` (Node 22+, Chrome headless via CDP). Ci sono sette script (test1…test7) per percorsi, layout, contrasti e date; `FAKEDATE=AAAA-MM-GG` cambia la data di apertura, `MOCKVOICE=1` simula la voce locale (test3 va lanciato solo con, test2 solo senza). Dopo ogni modifica: rilancia le prove, guarda le schermate a 1440 e 390 px, controlla che non ci siano errori in console né scorrimento orizzontale.
+- «Ascolta» è stato provato solo con una voce simulata, non con le voci vere di un dispositivo.
+
+## Struttura del repository
+
+```
+README.md                       come aprire e ricostruire; diritti, AI, carattere
+CLAUDE.md                       questo file
+mockup/Un-solo-viaggio_mockup.html   il mockup costruito (versione 14)
+mockup/src/dev.html             sorgente, senza carattere
+mockup/FONT-LICENSE.txt         avviso e licenza del carattere
+mockup/tools/                   build.py, build_test.py, run.mjs, shot2.mjs, test1-7.js, plan_v14.json
+docs/                           scheda (PDF, copia del 14/11), pitch, ricerca, stato
+pdf/                            PDF illustrato (versione 12)
+```
+
+Le copie in `docs/` sono istantanee: gli originali sono documenti su claude.ai che continuano a cambiare. Se aggiorni una copia, scrivi la data nel nome o in testa.
