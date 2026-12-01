@@ -1,6 +1,44 @@
 # Polimedica Digital Health Challenge: stato della candidatura
 
-Aggiornato il 14 novembre 2026, ore 12 (mockup versione 14). Progetto: «Un solo viaggio», candidatura in squadra di due persone (il secondo partecipante e il referente unico sono ancora da indicare). In questo documento «il partecipante» è chi lavora con Claude; l'altro è «il secondo partecipante».
+Aggiornato il 1° dicembre 2026 (mockup versione 15, su un branch con pull request: vedi la sezione «Versione 15» qui sotto). Il resto del documento è fermo al 14 novembre 2026, ore 12 (mockup versione 14). Progetto: «Un solo viaggio», candidatura in squadra di due persone (il secondo partecipante e il referente unico sono ancora da indicare). In questo documento «il partecipante» è chi lavora con Claude; l'altro è «il secondo partecipante».
+
+
+## Versione 15 (1° dicembre 2026)
+
+Lavoro fatto con Claude Code dal secondo partecipante, che ha dato «carta bianca» dopo un piano con gli schizzi delle proposte (pagina privata su claude.ai). Scelte del secondo partecipante: pacchetto A (norma e privacy), C (vengo con il bus, «con le modifiche per applicarlo»), D (agenda da file CSV), un redesign grafico «più soddisfacente, facile e accattivante», PDF illustrato e video sottotitolato; consegna su un branch con pull request. Non scelti: B (testo più grande e riepilogo fisso, già non approvati il 14 novembre), le pagine «Dal mockup al pilota» e i testi per la scheda. Nulla è stato inviato a Polimedica.
+
+**Che cosa cambia nel mockup**
+- **Promemoria nei termini (DL 73/2024).** Nuova regola della struttura «Termine per disdire», 2 giorni lavorativi di default (0 = nessun termine). Il primo promemoria («Prima del termine») parte il giorno lavorativo prima del termine, saltando festivi e fine settimana, e dice la data del termine; lo dice anche la conferma. Prima, con «3 giorni prima», aprendo il file il 1° dicembre il primo promemoria cadeva domenica 6 per una visita di mercoledì 9 (l'8 è festa): un solo giorno lavorativo prima, termine già scaduto. Il registro e la console dicono se una disdetta è «nei termini» o «dopo il termine»; la scena 5 resta con l'annullo del giorno prima, che ora risulta oltre il termine (il posto torna libero lo stesso).
+- **Numero verificato al primo contatto.** Dopo la foto la segreteria chiede «questo numero è di Maria R., di Rionero in Vulture?». Finché non c'è il sì, «Approva e invia» è disattivato; con il no la conversazione si sospende e la console dice «Numero non confermato». Motivo: il caso del Garante sull'omonimo (ricerca, sezione 6).
+- **Come verrà: in auto o con il bus.** Dopo il numero, una domanda: in auto o con il bus. Con il bus le giornate devono stare tra l'arrivo della corsa (più il tratto a piedi dalla fermata e l'accettazione) e l'ultimo ritorno; le corse sono una regola della struttura in «Regole» (orari inventati per i cinque comuni, tratto a piedi modificabile). Biglietto, promemoria («Prenda il bus delle…»), barre e indicatori mostrano le corse e l'attesa del ritorno. In console l'operatore può cambiare il modo di viaggio finché la proposta non parte. Elena viene con il bus. La scelta fatta nella prima scena vale per le scene successive del percorso guidato. **Regola cambiata e dichiarata nel CLAUDE.md:** per chi viene con il bus le corse contano nella scelta della giornata.
+- **Consenso del familiare con scadenza.** La condivisione con Anna vale fino al giorno dopo la giornata e poi scade da sola: lo dicono la finestra del consenso, la fascia «Con Anna fino al…», i messaggi e la console; il giorno dopo Anna riceve l'avviso che scade.
+- **Motivo dell'annullo.** Dopo «Sì, annulla» quattro tasti facoltativi: orario scomodo, problemi di viaggio, altri impegni, preferisco non dirlo. Nessun campo libero (un motivo di salute sarebbe un dato sanitario). Se annulla Anna, lo chiede ad Anna. Il motivo compare in console e negli indicatori.
+- **Otto indicatori invece di sei**: in più «Disdette nei termini» e «Posti liberati riassegnati» (con le ore tra disdetta e riassegnazione da misurare nel pilota).
+- **Agenda da file CSV** (scheda «Agenda»): «Scarica il modello» (l'agenda di adesso, una riga per posto: giorno;prestazione;ora), «Carica un'agenda» (righe fuori dai prossimi 10 giorni lavorativi, doppie o non valide vengono scartate e contate), «Torna all'agenda d'esempio», «Esporta le giornate confermate». Proposte e «Dove manca un posto» si ricalcolano. Tutto resta nel browser.
+- **Redesign grafico**, negli stessi vincoli (blu e arancione, niente ombre, angoli a 3 px, contrasti WCAG): prima schermata con i biglietti (tre biglietti di viaggio contro uno, con il timbro «2 viaggi in meno»); i sette passaggi come fermate di una linea; guida con il numero del passaggio, il «che cosa fare adesso» su fondo bianco e una barra di avanzamento; la giornata proposta è un biglietto (partenza e arrivo in grande, poi le tappe) che si timbra «Confermato», «Annullato», «Spostato» o «Sostituito»; «Cosa portare» come tre voci con icona; telefono con l'ora simulata in alto; console con le iniziali nell'elenco, numero verificato e viaggio sotto il nome, ora simulata.
+
+**Materiali**
+- `pdf/Un-solo-viaggio_percorso-illustrato_v15.pdf`: 20 pagine (copertina e 19 schermate commentate), circa 7 MB contro gli 11,8 della v12, stessa impaginazione; copertina con la nota corta. Si rigenera con `mockup/tools/make_pdf.mjs`. La v12 è stata tolta dal repository (resta nella storia).
+- `video/Un-solo-viaggio_video-sottotitolato_v15.mp4`: 2′31″, 1920 × 1080, circa 14 MB, registrato dal mockup con un cursore, copertine per i numeri del problema e la richiesta finale, sottotitoli presi da `docs/Pitch.md` (senza la riga dei nomi) e file `.srt` con i tempi. Nel video Maria sceglie il bus. Si rigenera con `mockup/tools/make_video.mjs` (serve ffmpeg). Per la posta conviene un link (Drive o simili) più che l'allegato.
+
+**Prove fatte**
+- Build ricostruito; test1…test7 aggiornati dove il comportamento è cambiato apposta (data del primo promemoria, verifica del numero, otto indicatori), nuovi test8 (57 controlli sulle novità) e test9 (contrasti e sovrapposizioni su tutta la pagina, 37 controlli). Tutto senza errori a 1440, 820, 600 e 390 px; test1, test6, test7 e test8 anche su 13 date di apertura (dicembre 2026 con l'Immacolata e Natale, Capodanno, Epifania, Pasqua 2027, 25 aprile, 1° maggio, Ferragosto, anno bisestile 2028, Ognissanti): 52 esecuzioni, nessun errore.
+- test9 ha trovato due sovrapposizioni dei timbri sulla data, corrette prima del commit (il timbro ora sta nella riga della data e va a capo se serve).
+
+**Da allineare nella scheda** (frasi da proporre come suggerimenti; la sezione 3 non si tocca)
+- Sezione 6, «Confermare»: il primo promemoria arriva prima del termine per disdire (regola della struttura, 2 giorni lavorativi come il DL 73/2024) e ne dice la data; al primo contatto la persona conferma che il numero è suo.
+- Sezioni 6 e 7: chi viene con il bus riceve una giornata compatibile con le corse, che la struttura scrive tra le regole; chi annulla può indicare un motivo organizzativo, senza testo libero.
+- Sezioni 7 e 11: l'accesso del familiare ha una scadenza visibile (il giorno dopo la giornata) oltre alla revoca.
+- Sezione 9, «Tempi di viaggio»: aggiungere le corse del bus per chi non guida; «Dati»: il mockup carica ed esporta l'agenda in CSV.
+- Sezione 10: elencare biglietto con timbro, numero verificato, bus, termine per disdire, CSV; il PDF illustrato è di 20 pagine; c'è un video sottotitolato.
+- Sezione 12: PDF e video sono generati dal mockup con script scritti con l'aiuto di Claude; nel video nessuna musica, voce o immagine di terzi; le corse del bus sono inventate.
+- Sezione 13: otto indicatori (in più disdette nei termini e posti liberati riassegnati).
+- Sezione 14: la giornata costruita anche sulle corse del bus è il punto più nuovo rispetto ai servizi trovati nella ricerca.
+
+**Restano aperti**
+- Il Regolamento non è stato riletto: dalla sessione il sito di Polimedica non era raggiungibile. Vale il riassunto del 12 novembre. Se c'è un limite di durata per il video o di pagine per gli allegati, va controllato.
+- Se Polimedica rientra nel DL 73/2024 e nel CUP regionale (domanda già in elenco). Il termine per disdire è una regola modificabile, quindi il mockup funziona in entrambi i casi.
+- Non fatti dalla sezione 9 della ricerca: limite alle offerte senza risposta, riga sull'assistenza in «Prima di venire», due varianti del testo dei promemoria.
 
 ## Date e regole essenziali
 - Iscrizione dal 10 luglio 2026, tramite la «piattaforma/modulo online indicato da Polimedica». Il link non è pubblico sul sito. Per la squadra l'iscrizione si vede alla fine («ora l'importante è il progetto»).
