@@ -101,9 +101,11 @@ FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 */
 @font-face{font-family:"Viaggio Sans";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff;base64,XXX) format("woff")}
 @font-face{font-family:"Viaggio Sans";font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff;base64,XXX) format("woff")}
-/* ===== Un solo viaggio · foglio di stile ===================================================
+/* ===== Un solo viaggio · foglio di stile (versione 15) ======================================
    Impaginazione: una pagina del sito di una struttura sanitaria (fascetta, intestazione con «Menu», due metà in alto,
-   riga di blocchi piatti, riquadri su fondo azzurro con il «+», piè di pagina in due fasce), come l'anatomia del sito di Polimedica.
+   linea dei passaggi, riquadri su fondo azzurro con il «+», piè di pagina in due fasce), come l'anatomia del sito di Polimedica.
+   Versione 15: la giornata è un biglietto (con il timbro quando si conferma), i sette passaggi sono le fermate di una linea,
+   la guida mostra a che punto si è, il telefono ha l'ora simulata. Stessi vincoli di prima.
    Stile: blocchi di colore piatti, nessuna ombra, angoli quasi vivi (3 px), un solo aspetto chiaro.
    Colori: blu #1C5DA0, blu dei blocchi #0A60A1 / #2E76AD, arancione #FF6C31, azzurro #E6EEF7, fasce del piè di pagina #004375 / #003A67.
    Non usati: nome, logo, foto, testi e immagini del sito di Polimedica.
@@ -118,7 +120,7 @@ FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
   --tile-a:#0A60A1;--tile-b:#2E76AD;
   --hero:#164A82;--hero-ink:#FFFFFF;--hero-ink-2:#D6E4F5;
   --foot-1:#004375;--foot-2:#003A67;
-  --accent:#FF6C31;--accent-ink:#16202C;
+  --accent:#FF6C31;--accent-ink:#16202C;--accent-soft:#FFE6DA;
   --focus:#2670DB;
   --ok:#1E7A3F;--ok-soft:#E3F2E8;--ok-ink:#17562C;
   --wait-soft:#FFF0E5;--wait-ink:#7A3600;
@@ -169,60 +171,89 @@ svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .menu-btn:hover{background:var(--brand-deep)}
 .menu-btn svg{width:24px;height:24px;stroke-width:2.2}
 
-/* ---------- due metà: titolo a sinistra, foglio di esempio a destra ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.hero-l{background-color:var(--hero);background-image:var(--plus-w);color:var(--hero-ink);padding:54px 44px 58px max(16px,calc(50vw - 620px));display:flex;flex-direction:column;align-items:flex-start;gap:20px}
-.kick{font-size:24px;line-height:1.2;color:var(--hero-ink-2)}
-.hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.08;font-weight:400;letter-spacing:.015em;text-transform:uppercase}
-.lead{font-size:clamp(23px,2.5vw,33px);line-height:1.3;max-width:19em;text-wrap:balance}
-.btn-w{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 24px;border:0;border-radius:3px;background:#fff;color:var(--brand);font-size:22px;margin-top:6px}
+/* ---------- due metà: titolo a sinistra, i biglietti a destra ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.hero-l{background-color:var(--hero);background-image:var(--plus-w);color:var(--hero-ink);padding:54px 44px 58px max(16px,calc(50vw - 620px));display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px}
+.kick{font-size:22px;line-height:1.2;color:var(--hero-ink-2)}
+.hero h1{font-size:clamp(38px,4.8vw,62px);line-height:1.04;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+.lead{font-size:clamp(23px,2.4vw,32px);line-height:1.28;max-width:18em;text-wrap:balance}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 9px;border:1px solid rgba(255,255,255,.55);border-radius:3px;font-size:16px;line-height:1.2;color:#fff;background:rgba(255,255,255,.08)}
+.facts svg{width:20px;height:20px}
+.btn-w{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border:0;border-radius:3px;background:#fff;color:var(--brand);font-size:22px;font-weight:700;margin-top:4px}
 .btn-w:hover{background:var(--brand-soft)}
+.btn-w:active{transform:translateY(1px)}
 .btn-w svg{width:22px;height:22px}
-.hero-r{background:#D4E3F3;padding:40px max(16px,calc(50vw - 620px)) 40px 44px;display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0}
-.cmp h3{font-size:21px;line-height:1.2;font-weight:700;color:var(--brand-deep);margin-bottom:10px}
-.cmp-row{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
-.tk{background:#fff;border-top:6px solid var(--cc,var(--accent));padding:10px 12px 12px;display:grid;gap:1px;align-content:start;min-width:0}
-.tk b{font-size:18px;line-height:1.2}
-.tk span{font-size:16px;color:var(--ink-2);line-height:1.3}
-.tk.one{--cc:var(--accent);padding:12px 16px 14px;gap:6px}
-.tk.one ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tk.one li{display:grid;gap:0;padding-left:10px;border-left:6px solid var(--cc);font-size:16px;line-height:1.25}
-.tk.one li b{font-size:17px}
-.tk.one li span{font-size:15px}
+.hero-r{background:#D4E3F3;padding:40px max(16px,calc(50vw - 620px)) 40px 44px;display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0}
+.cmp h3{font-size:20px;line-height:1.2;font-weight:700;color:var(--brand-deep);margin-bottom:10px}
+.minis{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.mini{position:relative;display:grid;gap:2px;align-content:start;padding:9px 12px 11px;background:#fff;border-top:6px solid var(--cc,var(--accent));min-width:0}
+.mini::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:6px;background:radial-gradient(circle at 5px -1px,#D4E3F3 4px,transparent 4.5px) 0 0/10px 6px repeat-x}
+.mini-h{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.mini-h svg{width:16px;height:16px}
+.mini b{font-size:18px;line-height:1.2}
+.mini span:last-child{font-size:15.5px;color:var(--ink-2);line-height:1.3}
+.bigticket{position:relative;background:#fff;border-top:6px solid var(--accent)}
+.bigticket .tk-top{background:#fff;color:var(--brand-deep);border-bottom:2px dashed var(--line);padding:10px 16px}
+.bigticket .tk-n{color:var(--ink-2)}
+.bt-body{padding:12px 16px 14px;display:grid;gap:10px}
+.bt-date{font-size:20px;line-height:1.2}
+.bt-date::first-letter{text-transform:uppercase}
+.bigticket ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bigticket li{display:grid;gap:0;padding-left:10px;border-left:6px solid var(--cc);font-size:16px;line-height:1.25}
+.bigticket li b{font-size:18px}
+.bigticket li span{font-size:15px;color:var(--ink-2)}
+.bt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 12px}
+.stamp.st-hero{color:var(--brand-deep);border-color:var(--accent);font-size:16px}
 
-/* ---------- riga di blocchi piatti: i sette passaggi ---------- */
-.stepsrow{background:var(--tile-a)}
-.scenes{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.scenes li{display:flex;min-width:0}
-.scenes button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:138px;padding:26px 10px 16px;border:0;border-radius:0;background:var(--tile-a);color:#fff;text-align:center;font-size:17px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em;min-width:0}
-.scenes li:nth-child(even) button{background:var(--tile-b)}
-.scenes li button:hover{background:var(--brand-deep)}
-.scenes button svg{width:34px;height:34px;stroke-width:1.6}
-.scenes .n{position:absolute;left:12px;top:9px;font-size:16px;font-weight:700;line-height:1}
-.scenes .n svg{width:18px;height:18px;stroke-width:2.6}
-.scenes li.is-cur button,.scenes li.is-cur button:hover{background:var(--accent);color:var(--accent-ink);font-weight:700}
-.scenes button:focus-visible{outline-color:#fff;outline-offset:-5px}
-.scenes .is-cur button:focus-visible{outline-color:var(--ink)}
+/* ---------- la linea dei sette passaggi: fermate di un percorso ---------- */
+.stepsrow{background-color:var(--tile-a);background-image:var(--plus-w)}
+.scenes{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-block:18px 14px}
+.scenes li{position:relative;display:flex;min-width:0}
+.scenes li+li::before{content:"";position:absolute;top:calc(6px + 24px - 2px);right:50%;width:100%;height:4px;background:rgba(255,255,255,.35)}
+.scenes li.is-done::before,.scenes li.is-cur::before{background:#fff}
+.scenes button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:104px;padding:6px 6px 10px;border:0;border-radius:3px;background:transparent;color:#fff;text-align:center;font-size:16.5px;line-height:1.2;min-width:0}
+.scenes .nrow{display:grid;place-items:center;height:48px}
+.scenes .n{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border:3px solid #fff;border-radius:50%;background:var(--tile-a);color:#fff;font-size:18px;font-weight:700;line-height:1}
+.scenes .n svg{width:20px;height:20px;stroke-width:3}
+.scenes li.is-done .n{background:#fff;color:var(--brand)}
+.scenes li.is-cur .n{width:48px;height:48px;background:var(--accent);border-color:#fff;color:var(--accent-ink);font-size:21px}
+.scenes li.is-cur .l{font-weight:700}
+.scenes .l{max-width:12em}
+.scenes button:hover .n{background:var(--brand-deep)}
+.scenes li.is-done button:hover .n{background:var(--brand-soft)}
+.scenes li.is-cur button:hover .n{background:#FF8758}
+.scenes button:hover .l{text-decoration:underline;text-underline-offset:3px}
+.scenes button:focus-visible{outline-color:#fff;outline-offset:-3px}
 
 /* ---------- il percorso: fondo azzurro con il «+» ---------- */
-.demo{background-color:var(--pale);background-image:var(--plus-b);padding-block:54px 70px}
+.demo{background-color:var(--pale);background-image:var(--plus-b);padding-block:50px 70px}
 .sec-h{text-align:center;font-size:clamp(27px,3.2vw,38px);line-height:1.15;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--brand)}
-.sec-sub{margin:12px auto 30px;max-width:44em;text-align:center;font-size:19px;line-height:1.5;color:var(--ink-2)}
+.sec-sub{margin:12px auto 28px;max-width:44em;text-align:center;font-size:19px;line-height:1.5;color:var(--ink-2)}
 
-/* riquadro blu pieno con il testo del passaggio, come i riquadri di testo delle pagine del sito */
-.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,340px);gap:0 36px;align-items:start;margin-bottom:24px;padding:26px 30px 28px;background:var(--brand);color:#fff}
+/* la guida del passaggio: numero grande, testo, che cosa fare adesso, avanzamento */
+.guide{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(250px,350px);gap:0 26px;align-items:start;margin-bottom:24px;padding:24px 28px 0;background:var(--brand);color:#fff;overflow:hidden}
+.guide .count{display:grid;place-items:center;align-content:center;width:76px;height:76px;border-radius:3px;background:var(--accent);color:var(--accent-ink);line-height:1}
+.guide .count b{font-size:38px;font-weight:700}
+.guide .count small{font-size:14px;margin-top:2px}
 .guide h2{font-size:30px;line-height:1.15;font-weight:700;margin-bottom:8px}
 .guide .gtxt{min-width:0}
-.guide .gtxt p{font-size:19px;line-height:1.5;max-width:66ch}
-.guide .gside{display:flex;flex-direction:column;gap:14px;min-width:0;padding-top:4px}
-.guide .hint{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:rgba(255,255,255,.14);border-left:5px solid var(--accent);font-size:17px;line-height:1.4}
-.guide .hint svg{margin-top:3px}
+.guide .gtxt p{font-size:18.5px;line-height:1.5;max-width:66ch}
+.guide .gside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.guide .hint{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:#fff;color:var(--ink);border-left:6px solid var(--accent);border-radius:3px;font-size:16.5px;line-height:1.4}
+.guide .hint svg{margin-top:2px;color:var(--brand)}
+.guide .hint.done{border-left-color:var(--ok)}
+.guide .hint.done svg{color:var(--ok)}
+.guide .prog{grid-column:1/-1;height:6px;margin:22px -28px 0;background:rgba(255,255,255,.22)}
+.guide .prog i{display:block;height:100%;background:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.guide .prog i{transition:width .5s ease}}
 .tour-nav{display:flex;gap:8px}
 .tour-nav .btn{flex:1}
 
 /* ---------- pulsanti e controlli ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--brand);border-radius:3px;background:#fff;color:var(--brand);font-weight:700;font-size:17px;line-height:1.2;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--brand);border-radius:3px;background:#fff;color:var(--brand);font-weight:700;font-size:17px;line-height:1.2;text-align:center;cursor:pointer}
 .btn:hover:not(:disabled){background:var(--brand-soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
 .btn.primary{background:var(--brand);color:#fff}
 .btn.primary:hover:not(:disabled){background:var(--brand-deep);border-color:var(--brand-deep)}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--brand)}
@@ -242,7 +273,7 @@ svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .pill.info,.pill.brand,.tag{background:var(--brand);color:#fff}
 .guide .tour-nav .btn{background:#fff;border-color:#fff;color:var(--brand)}
 .guide .tour-nav .btn:hover:not(:disabled){background:var(--brand-soft);border-color:var(--brand-soft)}
-.guide .tour-nav .btn.ghost{background:transparent;color:#fff}
+.guide .tour-nav .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
 .guide .tour-nav .btn.ghost:hover:not(:disabled){background:rgba(255,255,255,.16);border-color:#fff}
 .guide .tour-nav .btn:disabled{background:transparent;border-color:rgba(255,255,255,.45);color:#C9DBEE}
 .guide .tour-nav .btn:focus-visible{outline-color:#fff}
@@ -266,7 +297,7 @@ svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;st
   .btn.only-narrow{display:inline-flex}
 }
 .seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--brand);background:var(--brand)}
-.seg button,.viewtabs button{position:relative;min-height:46px;padding:6px 10px;border:0;border-radius:0;background:var(--brand);color:#fff;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.seg button,.viewtabs button{position:relative;min-height:46px;padding:6px 10px;border:0;border-radius:0;background:var(--brand);color:#fff;font-size:16px;font-weight:700;letter-spacing:.01em}
 .seg button+button,.viewtabs button+button{border-left:1px solid rgba(255,255,255,.55)}
 .seg button[aria-selected="true"],.viewtabs button[aria-selected="true"]{background:#fff;color:var(--brand);box-shadow:inset 0 4px 0 var(--accent)}
 .seg .dot,.viewtabs .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-left:8px;vertical-align:middle}
@@ -274,15 +305,17 @@ svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .seg button[aria-selected="true"]:focus-visible,.viewtabs button[aria-selected="true"]:focus-visible{outline-color:var(--focus)}
 
 /* telefono: una linea scura, nessuna ombra */
-.phone{width:100%;max-width:380px;margin-inline:auto;background:#fff;border:3px solid var(--ink);border-radius:30px;overflow:hidden}
-.screen{position:relative;background-color:var(--chat-bg);background-image:var(--plus-b);display:flex;flex-direction:column;height:clamp(500px,calc(100vh - 350px),650px)}
-@media (max-width:999px){.screen{height:640px}}
-.p-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px;background:var(--hero);color:var(--hero-ink)}
+.phone{width:100%;max-width:380px;margin-inline:auto;background:var(--ink);border:3px solid var(--ink);border-radius:34px;overflow:hidden;padding-top:10px}
+.screen{position:relative;background-color:var(--chat-bg);background-image:var(--plus-b);display:flex;flex-direction:column;height:clamp(520px,calc(100vh - 330px),660px);border-radius:0 0 30px 30px;overflow:hidden}
+@media (max-width:999px){.screen{height:650px}}
+.p-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 14px 10px;background:var(--hero);color:var(--hero-ink)}
 .avatar{flex:none;width:42px;height:42px;border-radius:3px;background:#fff;color:var(--hero);display:grid;place-items:center;font-weight:700;font-size:16px}
 .avatar.alt{background:var(--accent);color:var(--accent-ink)}
 .p-head .who{min-width:0;flex:1}
 .p-head .who b{display:block;font-size:18px;line-height:1.2}
-.p-head .who span{display:block;font-size:15px;color:var(--hero-ink-2);line-height:1.25}
+.p-head .who span{display:block;font-size:14.5px;color:var(--hero-ink-2);line-height:1.25}
+.p-status{flex:1 0 100%;display:flex;justify-content:space-between;gap:10px;margin:-3px 0 1px;font-size:13px;line-height:1.2;color:var(--hero-ink-2);font-variant-numeric:tabular-nums}
+.p-status b{color:#fff;font-weight:700}
 .share-badge{flex:1 0 100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:4px;border-top:1px solid rgba(255,255,255,.3);font-size:15px;color:var(--hero-ink-2)}
 .share-badge span{display:inline-flex;align-items:center;gap:6px}
 .share-badge button{min-height:36px;padding:4px 10px;border:0;background:transparent;color:#fff;font-weight:700;font-size:15px;text-decoration:underline}
@@ -297,7 +330,7 @@ svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .msg.card{width:100%;max-width:100%;padding:12px 12px 12px 14px}
 .msg p+p{margin-top:6px}
 .sysmsg{align-self:center;max-width:94%;text-align:center;font-size:14px;line-height:1.35;color:var(--ink-2);background:rgba(255,255,255,.85);padding:3px 10px;border-radius:3px}
-@media (prefers-reduced-motion:no-preference){.pop{animation:pop .26s ease-out}@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .28s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 .rx,.rxthumb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;background:var(--note-soft);border:1px solid var(--line);color:var(--ink-2)}
 .rx{min-width:176px;padding:16px 14px}
 .rx svg{width:32px;height:32px}
@@ -305,15 +338,20 @@ svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .rx small{font-size:14px}
 .tray{padding:10px 12px 12px;background:#fff;border-top:3px solid var(--brand);display:flex;flex-direction:column;gap:8px;min-height:78px;justify-content:center}
 .tray .none{font-size:15.5px;color:var(--ink-2);text-align:center;padding:4px 6px;line-height:1.4}
+.tray .ask{font-size:16px;font-weight:700;color:var(--brand-deep);text-align:center}
 .qr{width:100%}
 .qr-row{display:flex;gap:8px}
 .qr-row .btn{flex:1;min-width:0}
 .qr-row .btn.big{min-height:48px;font-size:16.5px;padding:8px 10px}
+.qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qr-grid .btn.big{min-height:48px;font-size:16px;padding:6px 8px}
 .sheet{position:absolute;inset:0;z-index:5;background:rgba(22,32,44,.6);display:flex;align-items:flex-end}
 .sheet .in{width:100%;background:#fff;border-top:5px solid var(--accent);padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px}
 .sheet .in:focus{outline:none}
 .sheet h3{font-size:22px;line-height:1.2;color:var(--brand)}
 .sheet p{font-size:16.5px;color:var(--ink-2);line-height:1.4}
+.sheet .until{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;background:var(--note-soft);border-left:4px solid var(--brand);color:var(--brand-deep);font-size:15.5px}
+.sheet .until svg{margin-top:2px}
 .sheet .actions{flex-direction:column;align-items:stretch}
 .sheet .actions .btn{width:100%}
 .chk,.check{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:3px;font-size:16.5px;line-height:1.35;background:var(--panel-2)}
@@ -332,17 +370,38 @@ svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .chip:disabled{border-color:var(--line);color:#5A6573;background:var(--panel-2)}
 .chip.done:disabled{background:var(--brand);border-color:var(--brand);color:#fff}
 
-/* giornata dentro il fumetto del telefono */
+/* la giornata come biglietto, dentro il fumetto del telefono */
+.msg.card.tkmsg{padding:0;border:0;background:transparent;display:flex;flex-direction:column;gap:10px}
+.ticket{position:relative;background:#fff;border:1px solid var(--line);border-radius:3px}
+.tk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;background:var(--hero);color:#fff;font-size:14px;line-height:1.2;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:3px 3px 0 0}
+.tk-brand{display:inline-flex;align-items:center;gap:6px}
+.tk-brand svg{width:17px;height:17px}
+.tk-n{font-weight:400;letter-spacing:0;text-transform:none;color:var(--hero-ink-2);white-space:nowrap}
+.tk-body{padding:10px 12px 12px}
+.tk-big{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px;margin-top:6px;padding-bottom:10px;border-bottom:2px dashed var(--line)}
+.tk-big div{display:flex;flex-direction:column;min-width:0}
+.tk-big div:last-child{align-items:flex-end;text-align:right}
+.tk-big small{font-size:13px;line-height:1.2;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.tk-big b{font-size:30px;line-height:1.08;font-weight:700;color:var(--brand-deep);font-variant-numeric:tabular-nums}
+.tk-big span{font-size:14.5px;line-height:1.25;color:var(--ink-2)}
+.tk-big i{color:var(--brand);padding-bottom:20px}
+.tk-big i svg{width:26px;height:26px}
+.stamp{display:inline-block;margin:0 2px 0 auto;padding:1px 9px;border:3px solid currentColor;border-radius:3px;background:#fff;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-6deg);pointer-events:none;white-space:nowrap}
+.stamp.st-ok{color:var(--ok)}
+.stamp.st-x{color:var(--crit)}
+.stamp.st-moved{color:var(--wait-ink)}
+.stamp.st-other{color:var(--ink-3)}
+@media (prefers-reduced-motion:no-preference){.stamp:not([hidden]){animation:stamp .45s cubic-bezier(.2,1.5,.45,1)}@keyframes stamp{from{opacity:0;transform:rotate(-6deg) scale(1.9)}to{opacity:1;transform:rotate(-6deg) scale(1)}}}
 .day{display:flex;flex-direction:column;gap:8px}
-.day+.day{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.day-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px}
-.day-date{font-weight:700;font-size:1.08em}
+.day-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 12px}
+.day-date{font-weight:700;font-size:1.1em}
 .day-date::first-letter{text-transform:uppercase}
 .day .steps{list-style:none;margin:6px 0 0 62px;border-left:3px solid var(--brand)}
 .st{position:relative;padding:5px 0 5px 16px;min-height:32px}
 .st time{position:absolute;left:-70px;top:5px;width:54px;text-align:right;font-weight:700;font-size:.98em;font-variant-numeric:tabular-nums}
 .st::before{content:"";position:absolute;left:-9px;top:11px;width:13px;height:13px;border-radius:0;background:var(--dot,#fff);border:3px solid var(--dotline,var(--brand))}
 .st.appt{--dot:var(--cc);--dotline:var(--cc)}
+.st.bus{--dot:var(--brand)}
 .st b{font-weight:700;display:block;line-height:1.25}
 .st small{display:block;color:var(--ink-2);font-size:.86em;line-height:1.3;margin-top:1px}
 .st.pause{min-height:0;padding-block:1px;color:var(--ink-2);font-size:.88em}
@@ -355,9 +414,12 @@ svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;st
 textarea{font:inherit;color:inherit}
 .carry{display:flex;flex-direction:column;gap:10px;font-size:16px}
 .carry .acc{display:flex;flex-direction:column}
-.carry-t{font-size:19px;font-weight:700;color:var(--brand)}
+.carry-t{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--brand)}
 .carry .bring{font-size:15.5px;line-height:1.4;color:var(--ink)}
-.carry .bring b{display:block;margin-bottom:1px;font-size:16px}
+.carry .bring>b{display:block;margin-bottom:4px;font-size:16px}
+.bag{list-style:none;display:grid;gap:4px}
+.bag li{display:flex;align-items:center;gap:10px;padding:6px 8px;background:var(--note-soft);border-radius:3px;font-size:15.5px;line-height:1.3}
+.bag svg{width:22px;height:22px;color:var(--brand)}
 .carry details{margin:0;border:0;border-top:1px solid var(--line-soft);background:none}
 .carry summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:6px 2px;font-weight:700;font-size:16px;list-style:none;color:var(--ink)}
 .carry summary::-webkit-details-marker{display:none}
@@ -375,10 +437,12 @@ textarea{font:inherit;color:inherit}
 .pcard .carry{padding:12px 12px 12px 14px;background:var(--bub-org);border-left:4px solid var(--brand)}
 
 /* ---------- console della struttura ---------- */
+.c-top{border-bottom:0}
 .c-brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:14px 20px 12px;font-size:22px;font-weight:700;color:var(--brand);line-height:1.2}
 .c-brand small{font-size:16px;font-weight:400;color:var(--ink-3)}
+.c-brand .c-clock{margin-left:auto;font-size:15px;font-weight:400;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--brand)}
-.tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:6px 8px;border:0;border-radius:0;background:var(--brand);color:#fff;font-size:16px;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:6px 8px;border:0;border-radius:0;background:var(--brand);color:#fff;font-size:16.5px;font-weight:400;letter-spacing:.01em}
 .tabs button+button{border-left:1px solid rgba(255,255,255,.55)}
 .tabs button:hover{background:var(--brand-deep)}
 .tabs button[aria-selected="true"]{background:#fff;color:var(--brand);font-weight:700;box-shadow:inset 0 4px 0 var(--accent)}
@@ -387,38 +451,46 @@ textarea{font:inherit;color:inherit}
 .tabs .count{min-width:22px;padding:0 6px;border-radius:3px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:700;line-height:22px;text-align:center}
 .c-body{padding:22px 22px 26px}
 .req-layout{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-@container console (min-width:760px){.req-layout{grid-template-columns:minmax(190px,232px) minmax(0,1fr)}}
+@container console (min-width:760px){.req-layout{grid-template-columns:minmax(200px,240px) minmax(0,1fr)}}
 .inbox{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
 .inbox-h{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
 .inbox-h h3,.sec h3{font-size:19px;line-height:1.25;font-weight:700;color:var(--brand)}
 .inbox-n{font-size:15px;color:var(--ink-2)}
-.row{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px;width:auto;min-height:44px;padding:8px 12px;border:0;border-left:5px solid var(--line);border-radius:0;background:var(--panel-2);text-align:left;color:var(--ink);cursor:pointer}
+.row{display:flex;flex-direction:row;align-items:center;gap:10px;width:auto;min-height:44px;padding:8px 12px 8px 10px;border:0;border-left:5px solid var(--line);border-radius:0;background:var(--panel-2);text-align:left;color:var(--ink);cursor:pointer}
+.row .ini{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:3px;background:var(--brand);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em}
+.row .rt{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px;min-width:0}
 .row b{font-size:16.5px}
 .row span.s{display:none;font-size:15px;color:var(--ink-2)}
 .row:hover{background:var(--panel-3)}
 .row.is-sel,.row.is-sel:hover{border-left-color:var(--accent);background:var(--brand-soft)}
+.row.is-sel .ini{background:var(--accent);color:var(--accent-ink)}
 @container console (min-width:760px){
   .inbox{flex-direction:column;flex-wrap:nowrap;gap:8px;align-self:start}
   .inbox-h{flex:0 0 auto}
-  .row{flex-direction:column;align-items:flex-start;width:100%;gap:4px;padding:11px 12px}
+  .row{width:100%;align-items:flex-start;padding:11px 12px 11px 10px}
+  .row .rt{flex-direction:column;align-items:flex-start;gap:4px}
   .row span.s{display:block}
 }
 @container console (max-width:540px){
   .inbox{flex-direction:column;flex-wrap:nowrap;gap:4px}
   .inbox-h{flex:0 0 auto;margin-bottom:2px}
-  .row{width:100%;justify-content:space-between}
+  .row{width:100%}
+  .row .rt{flex:1;justify-content:space-between}
   .tabs button{padding:6px 4px;gap:5px;font-size:14.5px}
   .tabs button svg{display:none}
   .c-body{padding:16px 14px 20px}
   .c-brand{padding:12px 14px 10px}
+  .c-brand .c-clock{margin-left:0;flex-basis:100%}
 }
 .detail{min-width:0;display:flex;flex-direction:column;gap:20px}
 .empty{padding:26px 22px;background:var(--panel-2);border-left:6px solid var(--brand);color:var(--ink-2);font-size:17px;line-height:1.45}
 .empty svg{width:32px;height:32px;margin-bottom:8px;color:var(--brand);display:block}
 .empty b{display:block;color:var(--brand);font-size:21px;margin-bottom:4px}
 .d-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 14px}
-.d-head h2{font-size:27px;line-height:1.15;font-weight:400;color:var(--brand)}
+.d-head h2{font-size:28px;line-height:1.15;font-weight:400;color:var(--brand)}
 .d-head p{margin-top:4px;color:var(--ink-2);font-size:16px;line-height:1.4;max-width:62ch}
+.idline{display:flex;flex-wrap:wrap;gap:6px;margin-top:-10px}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}
 .sec{display:flex;flex-direction:column;gap:10px}
 .note{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-left:5px solid var(--nc,var(--brand));background:var(--nb,var(--note-soft));color:var(--nt,var(--brand-deep));font-size:16px;line-height:1.4}
 .note.wait{--nc:var(--accent);--nb:var(--wait-soft);--nt:var(--wait-ink)}
@@ -439,8 +511,9 @@ textarea{font:inherit;color:inherit}
 .opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt-head{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-.opt-head strong{font-size:18px}
-.opt-tag{display:grid;place-items:center;width:28px;height:28px;border-radius:3px;background:var(--brand);color:#fff;font-weight:700;font-size:16px}
+.opt-head strong{font-size:18.5px}
+.opt-tag{display:grid;place-items:center;width:30px;height:30px;border-radius:3px;background:var(--brand);color:#fff;font-weight:700;font-size:16px}
+.opt.is-sel .opt-tag{background:var(--accent);color:var(--accent-ink)}
 .opt-day{margin-top:10px;display:grid;gap:6px}
 .opt-day .l{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
 .opt-day .l b{font-size:16.5px}
@@ -470,6 +543,7 @@ thead th{background:var(--brand);color:#fff;font-size:15px;font-weight:700;borde
 tbody th{font-weight:700}
 .tw{position:relative;overflow-x:auto;border:1px solid var(--line);background:#fff}
 .tw table{min-width:540px}
+.tw table.bus{min-width:360px}
 .rem-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line-soft)}
 .rem-row:last-child{border-bottom:0}
 .rem-row .l{display:flex;flex-direction:column}
@@ -492,7 +566,7 @@ tbody th{font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0}
 .kpi{padding:16px 16px 18px;background:var(--tile-a);color:#fff}
 .kpi:nth-child(even){background:var(--tile-b)}
-.kpi .v{font-size:32px;line-height:1.1;font-weight:400;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.kpi .v{font-size:34px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
 .kpi .v s{font-size:16px;font-weight:400;color:#fff;text-decoration:none}
 .kpi .k{margin-top:6px;font-size:16px;line-height:1.3}
 .fgrid{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -517,6 +591,9 @@ details>div{padding:0 14px 14px}
 .info-prev h4{font-size:16px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
 .ag td,.ag th{padding:6px 10px;font-size:15px;white-space:nowrap}
 .ag mark{background:var(--accent);color:var(--accent-ink);padding:1px 6px;border-radius:3px;font-weight:700}
+.csv{padding:14px 16px;background:var(--panel-2);border-left:6px solid var(--brand)}
+.csv label.btn{cursor:pointer}
+#agFile:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
 
 /* ---------- piè di pagina: due fasce blu ---------- */
 .foot{color:#fff;font-size:18px;line-height:1.5}
@@ -535,7 +612,7 @@ details>div{padding:0 14px 14px}
 .drawer-nav{position:relative;width:min(360px,88vw);height:100%;overflow-y:auto;background:var(--brand);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 .dr-x{align-self:flex-end;width:52px;height:52px;margin:6px 6px 6px;border:1px solid rgba(255,255,255,.7);border-radius:3px;background:transparent;color:#fff;display:grid;place-items:center}
 .dr-x svg{width:24px;height:24px;stroke-width:2.2}
-.dr-i{display:flex;align-items:center;justify-content:flex-end;gap:10px;width:100%;min-height:56px;padding:12px 22px;border:0;border-top:1px solid #fff;border-radius:0;background:var(--brand);color:#fff;text-align:right;font-size:20px;line-height:1.2;text-transform:uppercase}
+.dr-i{display:flex;align-items:center;justify-content:flex-end;gap:10px;width:100%;min-height:56px;padding:12px 22px;border:0;border-top:1px solid #fff;border-radius:0;background:var(--brand);color:#fff;text-align:right;font-size:20px;line-height:1.2}
 .dr-i:hover{background:var(--brand-deep)}
 .dr-i.top{background:#fff;color:var(--brand)}
 .dr-i.top:hover{background:var(--brand-soft)}
@@ -546,19 +623,20 @@ details>div{padding:0 14px 14px}
 .dr-i .n{font-weight:700}
 
 .toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:120;max-width:min(92vw,480px);padding:12px 18px;border-radius:3px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;border-left:6px solid var(--accent)}
+@media (prefers-reduced-motion:no-preference){.toast:not([hidden]){animation:toast .3s ease-out}@keyframes toast{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}}
 
 /* ---------- schermi stretti ---------- */
 @media (max-width:1099px){
-  .scenes button{font-size:15.5px;min-height:128px}
-  .guide{grid-template-columns:minmax(0,1fr);gap:16px}
+  .scenes button{font-size:15.5px}
+  .guide{grid-template-columns:auto minmax(0,1fr);gap:16px 20px}
+  .guide .gside{grid-column:1/-1}
 }
 @media (max-width:899px){
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero-l{padding:40px max(16px,env(safe-area-inset-right,0px)) 44px max(16px,env(safe-area-inset-left,0px))}
   .hero-r{padding:32px max(16px,env(safe-area-inset-right,0px)) 36px max(16px,env(safe-area-inset-left,0px))}
-  .scenes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
-  .scenes li{flex:0 0 152px;scroll-snap-align:start}
-  .scenes button{min-height:122px}
+  .scenes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-inline:4px}
+  .scenes li{flex:0 0 128px;scroll-snap-align:start}
 }
 @media (max-width:640px){
   html{scroll-padding-top:74px}
@@ -566,16 +644,21 @@ details>div{padding:0 14px 14px}
   .brand-name{font-size:24px}
   .brand-sub{font-size:13.5px}
   .menu-btn{min-height:46px;padding:0 16px;font-size:19px;gap:9px}
-  .kick{font-size:20px}
-  .btn-w{font-size:19px;min-height:50px}
-  .cmp-row{grid-template-columns:minmax(0,1fr)}
-  .tk{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
-  .tk.one ul{grid-template-columns:minmax(0,1fr)}
+  .kick{font-size:19px}
+  .btn-w{font-size:19px;min-height:52px}
+  .minis{grid-template-columns:minmax(0,1fr)}
+  .mini{grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:12px}
+  .mini .mini-h{grid-column:1/-1}
+  .bigticket ul{grid-template-columns:minmax(0,1fr)}
   .demo{padding-block:34px 44px}
   .sec-sub{font-size:17.5px;margin-bottom:22px}
-  .guide{padding:18px 16px 20px;gap:12px}
-  .guide h2{font-size:25px}
-  .guide .gtxt p{font-size:17.5px}
+  .guide{padding:18px 16px 0;gap:12px 14px}
+  .guide .count{width:56px;height:56px}
+  .guide .count b{font-size:28px}
+  .guide h2{font-size:24px;margin-bottom:4px}
+  .guide .gtxt{grid-column:2}
+  .guide .gtxt p{font-size:17px}
+  .guide .prog{margin:16px -16px 0}
   .tour-nav .btn{padding-inline:8px}
   .d-head h2{font-size:24px}
   .kpi .v{font-size:28px}
@@ -585,12 +668,13 @@ details>div{padding:0 14px 14px}
 .live{padding:10px 12px 11px;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .live-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.2;color:var(--brand-deep)}
 .live-h i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.live-h i{animation:blink 1.4s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
 .live-h small{margin-left:auto;font-weight:400;font-size:14px;color:var(--ink-2)}
 .lv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}
 .lv li{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:14px;line-height:1.2;text-align:center;color:var(--ink-2)}
 .lv li+li::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:4px;background:var(--line)}
 .lv li.is-done+li::before,.lv li.is-cur::before{background:var(--brand)}
-.lv .nd{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border:3px solid var(--ink-3);border-radius:3px;background:#fff}
+.lv .nd{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border:3px solid var(--ink-3);border-radius:50%;background:#fff}
 .lv .nd svg{width:16px;height:16px;stroke-width:3.2}
 .lv li.is-done .nd{background:var(--brand);border-color:var(--brand);color:#fff}
 .lv li.is-cur .nd{background:var(--accent);border-color:var(--ink);color:var(--ink)}
@@ -648,6 +732,14 @@ details>div{padding:0 14px 14px}
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 7h11M8 12h11M8 17h11M4.5 7h.1M4.5 12h.1M4.5 17h.1"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4.5 9.5h3.6l4.9-4v13l-4.9-4H4.5z"/><path d="M16.2 9a4.4 4.4 0 0 1 0 6M18.9 6.4a8.2 8.2 0 0 1 0 11.2"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16.5H4a1 1 0 0 1-1-1V13l2.2-5.2A1.5 1.5 0 0 1 6.6 7h10.8a1.5 1.5 0 0 1 1.4.8L21 13v2.5a1 1 0 0 1-1 1h-1M9 16.5h6M4 12.5h16"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.5"/><path d="M5 11h14M5 7.5h14M7.5 17.5v2.5M16.5 17.5v2.5"/><circle cx="8.5" cy="14.3" r=".9"/><circle cx="15.5" cy="14.3" r=".9"/></symbol>
+  <symbol id="i-idcard" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.3 15.5c.6-1.3 1.6-2 2.7-2s2.1.7 2.7 2M14 10h4M14 13h3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17M7 14.5h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v9.6" stroke-dasharray="1.6 1.8"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4.5M7.5 9L12 4.5 16.5 9M5 15.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.5V15M7.5 10.5L12 15l4.5-4.5M5 15.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5"/></symbol>
 </svg>
 
 <noscript><div class="nojs"><div class="wrap"><p><strong>Serve JavaScript.</strong> Questa pagina è un mockup interattivo e funziona solo con JavaScript attivo. In alternativa si può guardare il PDF illustrato che lo accompagna.</p></div></div></noscript>
@@ -668,6 +760,11 @@ details>div{padding:0 14px 14px}
     <p class="kick">Un servizio del Poliambulatorio Demo</p>
     <h1 id="h1">Un solo viaggio</h1>
     <p class="lead">Più prestazioni già prescritte, una sola giornata.</p>
+    <ul class="facts" aria-label="In breve">
+      <li><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>Meno viaggi, in auto o in bus</li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Nessuna app da installare</li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Decide sempre l’operatore</li>
+    </ul>
     <button type="button" class="btn-w" data-act="start"><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg><span>Guarda come funziona</span></button>
   </div>
   <div class="hero-r" id="heroSheet" aria-label="Lo stesso caso, prima e dopo"></div>
@@ -715,10 +812,10 @@ details>div{padding:0 14px 14px}
 <footer class="foot" id="foot">
   <div class="foot-1"><div class="wrap">
     <div class="foot-cols">
-      <div><h2>Dati inventati</h2><p>Nomi, ricette, agende, liste d’attesa, richieste dell’ultimo mese e tempi di viaggio sono esempi. Le date si calcolano a partire da oggi, sui soli giorni feriali.</p></div>
+      <div><h2>Dati inventati</h2><p>Nomi, ricette, agende, liste d’attesa, richieste dell’ultimo mese, tempi di viaggio e corse del bus sono esempi. Le date si calcolano a partire da oggi, sui soli giorni feriali.</p></div>
       <div><h2>Nessuna funzione clinica</h2><p>Il sistema non legge le ricette, non interpreta esami e non dà indicazioni cliniche. Le prestazioni le sceglie l’operatore. Regole e testi della scheda «Prima di venire» (preparazione, come arrivare) li scrive la struttura: qui sono segnaposto o esempi. Il sistema non decide quali posti aprire: segnala dove mancano.</p></div>
       <div><h2>Canale</h2><p>L’aspetto del telefono è generico. Nel pilota il canale (per esempio un servizio di messaggistica già usato dalla struttura) si sceglie insieme alla struttura. La telefonata dei promemoria è simulata e non registra nulla; se il dispositivo ha una voce italiana installata, «Ascolta» legge il messaggio.</p></div>
-      <div><h2>Come è fatto</h2><p>Una sola pagina web, senza librerie, immagini o servizi esterni: il carattere è incorporato nel file. Nulla esce dal tuo browser e nulla viene salvato.</p></div>
+      <div><h2>Come è fatto</h2><p>Una sola pagina web, senza librerie, immagini o servizi esterni: il carattere è incorporato nel file. Nulla esce dal tuo browser e nulla viene salvato; i file CSV dell’agenda si leggono e si scrivono solo qui.</p></div>
     </div>
   </div></div>
   <div class="foot-2"><div class="wrap">
@@ -746,8 +843,9 @@ const Engine = (function () {
   const SHORT = { PRE: 'Prelievo', ECG: 'ECG', CAR: 'Visita' };
   const RANK = { PRE: 1, ECG: 2, CAR: 3 }; /* ordine tipico in giornata: prima gli esami, poi la visita */
 
-  /* Agenda d'esempio: orari di inizio liberi per prestazione, per giorno lavorativo (1 = primo giorno dopo oggi). */
-  const AGENDA = {
+  /* Agenda d'esempio: orari di inizio liberi per prestazione, per giorno lavorativo (1 = primo giorno dopo oggi).
+     Dalla versione 15 si può sostituire con un'agenda caricata da file (setAgenda) e tornare a questa (resetAgenda). */
+  const AGENDA0 = {
     1: { PRE: ['07:30', '08:00', '08:30', '09:30'], ECG: [], CAR: [] },
     2: { PRE: ['07:30', '09:00'], ECG: ['09:00', '09:20', '10:00'], CAR: [] },
     3: { PRE: ['08:00'], ECG: ['11:00'], CAR: [] },
@@ -759,6 +857,19 @@ const Engine = (function () {
     9: { PRE: ['08:30', '10:00'], ECG: ['11:00'], CAR: ['09:30', '11:00'] },
     10: { PRE: ['07:30'], ECG: ['09:00'], CAR: ['11:30'] }
   };
+  function cloneAg(a) {
+    const o = {};
+    for (let d = 1; d <= N_DAYS; d++) {
+      o[d] = {};
+      CODES.forEach(function (c) { o[d][c] = ((a[d] && a[d][c]) || []).slice().sort(); });
+    }
+    return o;
+  }
+  let AGENDA = cloneAg(AGENDA0);
+  function setAgenda(a) { AGENDA = cloneAg(a); }
+  function resetAgenda() { AGENDA = cloneAg(AGENDA0); }
+  function agenda() { return AGENDA; }
+  function agendaIsDefault() { return JSON.stringify(AGENDA) === JSON.stringify(cloneAg(AGENDA0)); }
 
   /* Tempi di viaggio d'esempio (minuti, un senso) dalla struttura. Non sono tempi ufficiali. */
   const COMUNI = { 'Rionero in Vulture': 22, 'Barile': 19, 'Lavello': 24, 'Atella': 26, 'Venosa': 32 };
@@ -814,8 +925,9 @@ const Engine = (function () {
   }
 
   /* Migliore sequenza per un gruppo di prestazioni in un giorno: meno tempo in struttura, poi meno pause.
-     Il quarto parametro, facoltativo, sostituisce l'agenda di quel giorno: serve a provare "e se aprissimo un posto". */
-  function bestChain(group, d, rules, dayOverride) {
+     Il quarto parametro, facoltativo, sostituisce l'agenda di quel giorno: serve a provare "e se aprissimo un posto".
+     Il quinto, facoltativo, è la finestra delle corse del bus: la prima prestazione non prima di minStart, l'ultima finita entro maxEnd. */
+  function bestChain(group, d, rules, dayOverride, lim) {
     const day = dayOverride || AGENDA[d];
     if (!day) return null;
     let best = null;
@@ -833,6 +945,7 @@ const Engine = (function () {
         }
         (day[o[i]] || []).forEach(function (s) {
           const st = tm(s), en = st + rules.dur[o[i]];
+          if (lim && ((i === 0 && st < lim.minStart) || en > lim.maxEnd)) return;
           if (i > 0) {
             if (st < prevEnd) return;
             if (st - prevEnd > rules.maxPause) return;
@@ -846,14 +959,27 @@ const Engine = (function () {
     return best ? best.items : null;
   }
 
-  /* Una giornata in struttura: orari di partenza, arrivo e rientro, e controlli sulle regole. */
-  function dayMetrics(d, items, T, rules) {
+  /* Una giornata in struttura: orari di partenza, arrivo e rientro, e controlli sulle regole.
+     Con bus (le corse d'esempio del comune) partenza e rientro sono quelli delle corse: andata fissa, ritorno con la prima corsa utile. */
+  function dayMetrics(d, items, T, rules, bus) {
     items = items.slice().sort(function (a, b) { return a.start - b.start; });
     const first = items[0].start, last = items[items.length - 1].end;
     const arrive = first - rules.lead;
-    const depart = Math.floor((arrive - T - rules.margin) / 5) * 5;
-    const home = Math.ceil((last + T) / 5) * 5;
     const issues = [];
+    let depart, home, busInfo = null;
+    if (bus) {
+      const dep = tm(bus.dep), arr = tm(bus.arr), walk = rules.walk || 0, ride = arr - dep;
+      const back = bus.back.map(tm).sort(function (a, b) { return a - b; });
+      const need = last + walk;
+      let bk = back.find(function (b) { return b >= need; });
+      if (bk === undefined) { bk = back[back.length - 1]; issues.push({ lvl: 'soft', msg: 'Nessuna corsa di ritorno dopo le ' + hm(need) + ': l’ultima parte alle ' + hm(bk) + '.' }); }
+      if (arr + walk > arrive) issues.push({ lvl: 'soft', msg: 'Con il bus delle ' + bus.dep + ' arriva in struttura alle ' + hm(arr + walk) + ', dopo l’ora di accettazione (' + hm(arrive) + ').' });
+      depart = dep; home = bk + ride; T = ride;
+      busInfo = { dep: dep, arr: arr, door: arr + walk, back: bk, wait: Math.max(0, bk - need), walk: walk, ride: ride };
+    } else {
+      depart = Math.floor((arrive - T - rules.margin) / 5) * 5;
+      home = Math.ceil((last + T) / 5) * 5;
+    }
     const withGap = items.map(function (it, i) {
       const gap = i === 0 ? 0 : it.start - items[i - 1].end;
       if (i > 0) {
@@ -863,19 +989,19 @@ const Engine = (function () {
       }
       return { code: it.code, start: it.start, end: it.end, gap: gap };
     });
-    return { d: d, items: withGap, arrive: arrive, depart: depart, home: home, out: home - depart, T: T, margin: rules.margin, lead: rules.lead, issues: issues };
+    return { d: d, items: withGap, arrive: arrive, depart: depart, home: home, out: home - depart, T: T, margin: rules.margin, lead: rules.lead, issues: issues, bus: busInfo };
   }
 
-  function buildPlan(daysMap, comune, rules) {
-    const T = rules.travel[comune];
+  function buildPlan(daysMap, comune, rules, bus) {
+    const T = bus ? tm(bus.arr) - tm(bus.dep) : rules.travel[comune];
     const ds = Object.keys(daysMap).map(Number).sort(function (a, b) { return a - b; });
-    const days = ds.map(function (d) { return dayMetrics(d, daysMap[d], T, rules); });
+    const days = ds.map(function (d) { return dayMetrics(d, daysMap[d], T, rules, bus); });
     const items = [];
     days.forEach(function (x) { x.items.forEach(function (i) { items.push({ code: i.code, start: i.start, end: i.end, d: x.d }); }); });
     const extra = {};
     let maxExtra = 0, sumExtra = 0;
     items.forEach(function (i) {
-      const e = i.d - firstDay(i.code);
+      const e = i.d - (firstDay(i.code) || i.d);
       extra[i.code] = e;
       if (e > maxExtra) maxExtra = e;
       sumExtra += e;
@@ -888,32 +1014,41 @@ const Engine = (function () {
     return {
       days: days, items: items, trips: days.length, extra: extra, maxExtra: maxExtra, sumExtra: sumExtra,
       lastDay: days[days.length - 1].d, firstIdx: days[0].d, drive: days.length * 2 * T, out: days.reduce(function (s, x) { return s + x.out; }, 0),
-      T: T, issues: issues, hard: hard, compliant: !hard && !soft,
+      T: T, bus: !!bus, issues: issues, hard: hard, compliant: !hard && !soft,
       sig: days.map(function (x) { return x.d + ':' + x.items.map(function (i) { return i.code + '@' + i.start; }).join(','); }).join('|')
     };
   }
 
   /* Valuta una scelta manuale: assign = { PRE: {d, start}, ... } con start in minuti. */
-  function evaluate(assign, comune, rules) {
+  function evaluate(assign, comune, rules, bus) {
     const m = {};
     Object.keys(assign).forEach(function (code) {
       const a = assign[code];
       (m[a.d] = m[a.d] || []).push({ code: code, start: a.start, end: a.start + rules.dur[code] });
     });
-    return buildPlan(m, comune, rules);
+    return buildPlan(m, comune, rules, bus);
   }
 
-  /* Opzioni per una richiesta: la migliore per numero di viaggi. banned = elenco di "gruppo@giorno" gia' rifiutati. */
-  function options(codes, comune, rules, banned) {
+  /* La finestra in cui deve stare la giornata di chi viene con il bus: dopo l'arrivo della corsa (più il tratto a piedi e l'accettazione)
+     e prima dell'ultima corsa di ritorno (meno il tratto a piedi). */
+  function busWindow(bus, rules) {
+    if (!bus) return null;
+    const walk = rules.walk || 0;
+    return { minStart: tm(bus.arr) + walk + rules.lead, maxEnd: Math.max.apply(null, bus.back.map(tm)) - walk };
+  }
+
+  /* Opzioni per una richiesta: la migliore per numero di viaggi. banned = elenco di "gruppo@giorno" gia' rifiutati.
+     Con bus le giornate devono stare nella finestra delle corse: le corse sono una regola della struttura, come la pausa massima. */
+  function options(codes, comune, rules, banned, bus) {
     const ban = new Set(banned || []);
-    const feas = {};
+    const feas = {}, lim = busWindow(bus, rules);
     function getFeas(g) {
       const k = gkey(g);
       if (!feas[k]) {
         feas[k] = [];
         for (let d = 1; d <= N_DAYS; d++) {
           if (ban.has(k + '@' + d)) continue;
-          const it = bestChain(g, d, rules);
+          const it = bestChain(g, d, rules, null, lim);
           if (it) feas[k].push({ d: d, items: it });
         }
       }
@@ -928,7 +1063,7 @@ const Engine = (function () {
         if (i === part.length) {
           const m = {};
           acc.forEach(function (a) { m[a.d] = a.items; });
-          all.push(buildPlan(m, comune, rules));
+          all.push(buildPlan(m, comune, rules, bus));
           return;
         }
         lists[i].forEach(function (f) {
@@ -1022,10 +1157,11 @@ const Engine = (function () {
   }
 
   return {
-    N_DAYS: N_DAYS, CODES: CODES, NAMES: NAMES, SHORT: SHORT, RANK: RANK, AGENDA: AGENDA, COMUNI: COMUNI,
+    N_DAYS: N_DAYS, CODES: CODES, NAMES: NAMES, SHORT: SHORT, RANK: RANK, COMUNI: COMUNI,
     defaultRules: defaultRules, tm: tm, hm: hm, slots: slots, firstDay: firstDay, gkey: gkey,
     bestChain: bestChain, dayMetrics: dayMetrics, buildPlan: buildPlan, evaluate: evaluate, options: options, banKeys: banKeys, partitions: partitions,
-    demand: demand, withSlot: withSlot
+    demand: demand, withSlot: withSlot, busWindow: busWindow,
+    agenda: agenda, setAgenda: setAgenda, resetAgenda: resetAgenda, agendaIsDefault: agendaIsDefault
   };
 })();
 
@@ -1072,10 +1208,15 @@ const isHoliday = function (d) {
   const pasquetta = addDays(new Date(y, mo - 1, da), 1);
   return pasquetta.getMonth() === d.getMonth() && pasquetta.getDate() === d.getDate();
 };
-(function () { let c = TODAY; while (WD.length <= E.N_DAYS) { c = addDays(c, 1); const g = c.getDay(); if (g !== 0 && g !== 6 && !isHoliday(c)) WD.push(c); } })();
+const isWork = function (d) { const g = d.getDay(); return g !== 0 && g !== 6 && !isHoliday(d); };
+(function () { let c = TODAY; while (WD.length <= E.N_DAYS) { c = addDays(c, 1); if (isWork(c)) WD.push(c); } })();
+/* n giorni lavorativi prima di d (saltando fine settimana e festivi) */
+const wdBefore = function (d, n) { let x = d, k = 0; while (k < n) { x = addDays(x, -1); if (isWork(x)) k++; } return x; };
 const fLong = function (d) { return GIORNI[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()]; };
 const fShort = function (d) { return GS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1); };
+const fDay = function (d) { return d.getDate() + ' ' + MESI[d.getMonth()]; };
 const daysUntil = function (d) { return Math.round((d.getTime() - TODAY.getTime()) / 86400000); };
+const isoDay = function (d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
 
 /* ---- dati inventati del caso ---- */
 const PAT = { id: 'maria', first: 'Maria', name: 'Maria R.', comune: 'Rionero in Vulture', codes: E.CODES.slice() };
@@ -1094,11 +1235,25 @@ const OTHERS = [
 ];
 /* «Adesso» nella demo: le dieci di stamattina, finché nel telefono di Maria il tempo simulato non va avanti. */
 const NOW_AT = atTime(TODAY, 10 * 60);
+/* I promemoria. Il primo parte il giorno lavorativo prima del termine per disdire (regola della struttura): vedi remDate. */
 const REM = {
-  1: { when: '3 giorni prima', reps: ['confirm', 'move', 'cancel'] },
+  1: { when: 'Prima del termine', reps: ['confirm', 'move', 'cancel'] },
   2: { when: 'Il giorno prima', reps: ['confirm', 'move', 'cancel'] },
   3: { when: 'La mattina', reps: ['ok', 'late'] },
   4: { when: 'Il giorno dopo', reps: ['good', 'mid', 'bad'] }
+};
+/* Motivi dell'annullo: facoltativi e solo organizzativi. Nessun campo libero: un motivo di salute sarebbe un dato sanitario. */
+const REASONS = { time: 'Orario scomodo', travel: 'Problemi di viaggio', busy: 'Altri impegni', none: 'Preferisco non dirlo' };
+/* Come arriva la persona: in auto (anche accompagnata) o con il bus di linea. */
+const MODES = { car: 'In auto', bus: 'Con il bus' };
+/* Corse d'esempio delle linee extraurbane: orari inventati. Nel pilota li scrive la struttura dagli orari pubblicati.
+   dep = partenza dal comune, arr = arrivo alla fermata vicino alla struttura, back = partenze del ritorno. */
+const BUS0 = {
+  'Rionero in Vulture': { dep: '06:55', arr: '07:45', back: ['12:40', '14:10'] },
+  'Barile': { dep: '07:05', arr: '07:50', back: ['12:40', '14:10'] },
+  'Lavello': { dep: '06:40', arr: '07:35', back: ['13:00', '15:30'] },
+  'Atella': { dep: '06:50', arr: '07:50', back: ['12:30', '14:45'] },
+  'Venosa': { dep: '06:30', arr: '07:40', back: ['13:15', '15:15'] }
 };
 const REPLY = { confirm: 'Confermo', move: 'Devo spostare', cancel: 'Non posso venire', ok: 'Sono in viaggio', late: 'Sono in ritardo', l10: 'Circa 10 minuti', l20: 'Circa 20 minuti', l30: '30 minuti o più', come: 'Arrivo comunque', good: 'Bene', mid: 'Così così', bad: 'Male', other: 'Altra proposta', operator: 'Parlo con un operatore', cancelno: 'No, resto', cancelmove: 'Meglio spostare', cancelyes: 'Sì, annulla' };
 const REPLY_C = { confirm: 'Confermo per Maria', move: 'Maria deve spostare', cancel: 'Maria non può venire', ok: 'Maria è in viaggio', late: 'Maria è in ritardo', l10: 'Maria tarda circa 10 minuti', l20: 'Maria tarda circa 20 minuti', l30: 'Maria tarda 30 minuti o più', come: 'Maria arriva comunque', cancelno: 'No, Maria viene', cancelmove: 'Meglio spostare', cancelyes: 'Sì, annulla per Maria' };
@@ -1137,26 +1292,32 @@ const DEMAND = [
 ];
 
 /* ---- regole (restano quando si ricomincia) e stato ---- */
-/* Le regole del motore più una scritta dalla struttura per il giorno stesso: quanti minuti di ritardo di una prestazione si possono assorbire. */
-function newRules() { const x = E.defaultRules(); x.lateMax = 15; return x; }
+/* Le regole del motore più quelle scritte dalla struttura per i promemoria e per il giorno stesso:
+   il termine per disdire (giorni lavorativi prima), quanti minuti di ritardo si possono assorbire, le corse del bus e il tratto a piedi dalla fermata. */
+function newRules() { const x = E.defaultRules(); x.lateMax = 15; x.cancelWd = 2; x.walk = 10; x.bus = JSON.parse(JSON.stringify(BUS0)); return x; }
 let rules = newRules();
 let S = null;  /* la richiesta di Maria: è l'unica con il telefono */
 let OT = [];   /* le richieste di Franco e di Elena */
-const ui = { scene: 0, view: 'patient', phone: 'patient', tab: 'req', consent: false, silent: false, careSeen: true, req: null, sug: 0, sugPicked: false };
+const ui = { scene: 0, view: 'patient', phone: 'patient', tab: 'req', consent: false, silent: false, careSeen: true, req: null, sug: 0, sugPicked: false, travel: 'car', csv: null };
+/* Come arriva la persona di una richiesta, e le corse del suo comune se viene con il bus. */
+function modeOf(r) { return r && r.mode === 'bus' ? 'bus' : 'car'; }
+function busOf(r) { return modeOf(r) === 'bus' ? (rules.bus[r.pat.comune] || null) : null; }
 
 /* Ogni richiesta ha lo stesso stato: fase, opzioni, proposta, giornata confermata, posti liberati, cronologia. */
 function blank(pat, pre) {
   return {
     id: pat.id, pat: pat, pre: pre, memo: '',
     phase: 'requested', chat: null, care: null, opts: null, sel: 0, checked: false, edit: null, banned: [],
-    proposal: null, plan: null, note: null, calledBack: false, shareAsked: false, share: { on: false, reply: false, live: false },
+    proposal: null, plan: null, note: null, calledBack: false, shareAsked: false, share: { on: false, reply: false, live: false, until: null },
     t: 0, rem: { 1: null, 2: null, 3: null, 4: null }, freed: [], log: [], survey: null, late: false, seq: 0,
-    channel: 'wa', day: { arrived: false, done: [], end: false }
+    channel: 'wa', day: { arrived: false, done: [], end: false },
+    idv: 'ok', mode: 'car', reason: null, reasonAsk: null, inTerm: null, tk: {}, tkSeq: 0
   };
 }
+/* Maria scrive dal telefono: numero da verificare e modo di viaggio da chiedere. */
 function fresh() {
   const r = blank(PAT, 's');
-  r.phase = 'start'; r.chat = []; r.care = [];
+  r.phase = 'start'; r.chat = []; r.care = []; r.idv = null; r.mode = null;
   return r;
 }
 /* Franco ha già confermato la sua giornata (ECG e visita, lo stesso giorno di Maria); a Elena la proposta è partita e si aspetta la risposta.
@@ -1165,10 +1326,11 @@ function seedOthers() {
   const fr = blank(OTHERS[0], 'f'), el = blank(OTHERS[1], 'e');
   fr.plan = fr.proposal = E.evaluate({ ECG: { d: 5, start: E.tm('09:40') }, CAR: { d: 5, start: E.tm('11:00') } }, fr.pat.comune, rules);
   fr.phase = 'confirmed';
-  fr.log = ['Richiesta ricevuta dal telefono di Franco', 'Proposta inviata a Franco: una giornata, ' + fLong(WD[5]), 'Franco ha confermato la proposta', 'Scheda «Prima di venire» inviata a Franco'];
-  el.proposal = E.evaluate({ CAR: { d: 5, start: E.tm('10:30') } }, el.pat.comune, rules);
+  fr.log = ['Richiesta ricevuta dal telefono di Franco', 'Numero verificato da Franco', 'Proposta inviata a Franco: una giornata, ' + fLong(WD[5]), 'Franco ha confermato la proposta', 'Scheda «Prima di venire» inviata a Franco'];
+  el.mode = 'bus';
+  el.proposal = E.evaluate({ CAR: { d: 5, start: E.tm('10:30') } }, el.pat.comune, rules, busOf(el));
   el.phase = 'proposed';
-  el.log = ['Richiesta ricevuta dal telefono di Elena', 'Proposta inviata a Elena: una giornata, ' + fLong(WD[5])];
+  el.log = ['Richiesta ricevuta dal telefono di Elena', 'Numero verificato da Elena', 'Elena viene con il bus', 'Proposta inviata a Elena: una giornata compatibile con il bus, ' + fLong(WD[5])];
   OT = [fr, el];
 }
 /* Le richieste che si vedono nell'elenco: quella di Maria compare quando scrive dal telefono. */
@@ -1217,17 +1379,20 @@ function csys(html) { S.care.push({ k: 'sys', html: html }); }
 function logIt(t, r) { (r || S).log.push(t); }
 
 /* ---- piano: confronto, scelta corrente, testi (r = la richiesta; senza r è quella di Maria) ---- */
+/* Il confronto «come oggi»: ogni prestazione alla sua prima data utile. Con un'agenda caricata a cui manca una prestazione non c'è confronto (null). */
 function baseline(r) {
   r = r || { pat: PAT }; /* serve solo il caso: la prima pagina lo chiede prima che esista la richiesta */
   const a = {};
-  r.pat.codes.forEach(function (c) { const d = E.firstDay(c); a[c] = { d: d, start: E.tm(E.slots(d, c)[0]) }; });
-  return E.evaluate(a, r.pat.comune, rules);
+  let ok = true;
+  r.pat.codes.forEach(function (c) { const d = E.firstDay(c); if (!d) { ok = false; return; } a[c] = { d: d, start: E.tm(E.slots(d, c)[0]) }; });
+  return ok ? E.evaluate(a, r.pat.comune, rules, busOf(r)) : null;
 }
+const baseTrips = function (r) { const b = baseline(r); return b ? b.trips : r.pat.codes.length; };
 function editPlan(r) {
   r = r || S;
   const a = {};
   r.pat.codes.forEach(function (c) { const p = r.edit[c].split('|'); a[c] = { d: +p[0], start: E.tm(p[1]) }; });
-  return E.evaluate(a, r.pat.comune, rules);
+  return E.evaluate(a, r.pat.comune, rules, busOf(r));
 }
 function currentPlan(r) {
   r = r || S;
@@ -1237,7 +1402,7 @@ function currentPlan(r) {
 }
 function computeOpts(keep, r) {
   r = r || S;
-  r.opts = E.options(r.pat.codes, r.pat.comune, rules, r.banned.concat(pastBans(r)));
+  r.opts = E.options(r.pat.codes, r.pat.comune, rules, r.banned.concat(pastBans(r)), busOf(r));
   if (!keep) r.edit = null;
   if (!r.edit) r.sel = r.opts.rec ? r.opts.list.indexOf(r.opts.rec) : 0;
 }
@@ -1255,34 +1420,51 @@ function tradeoff(p) {
 
 /* ---- promemoria: date e orari simulati ---- */
 function firstDate(r) { r = r || S; return WD[(r.plan || r.proposal).days[0].d]; }
-function remAvail(i, r) { const du = daysUntil(firstDate(r)); return i === 1 ? du >= 3 : i === 2 ? du >= 1 : true; }
-function remDate(i, r) { const b = firstDate(r); return i === 1 ? addDays(b, -3) : i === 2 ? addDays(b, -1) : i === 3 ? b : addDays(b, 1); }
+function lastDate(r) { r = r || S; const p = r.plan || r.proposal; return WD[p.days[p.days.length - 1].d]; }
+/* Il termine per disdire: tanti giorni lavorativi prima della giornata quanti ne scrive la struttura (0 = nessun termine). */
+function termOf(r) { return rules.cancelWd > 0 ? wdBefore(firstDate(r), rules.cancelWd) : null; }
+/* Il primo promemoria parte il giorno lavorativo prima del termine, così c'è tempo per disdire nei termini. */
+function remDate(i, r) { const b = firstDate(r); return i === 1 ? wdBefore(b, Math.max(rules.cancelWd, 1) + 1) : i === 2 ? addDays(b, -1) : i === 3 ? b : addDays(b, 1); }
+function remAvail(i, r) { return i === 1 ? remDate(1, r).getTime() >= TODAY.getTime() : i === 2 ? daysUntil(firstDate(r)) >= 1 : true; }
+function remWhen(i) { return i === 1 && !(rules.cancelWd > 0) ? 'Primo promemoria' : REM[i].when; }
 function remMin(i) { return i === 3 ? 6 * 60 + 30 : 9 * 60; }
 function remAt(i, r) { return atTime(remDate(i, r), remMin(i)); }
+/* Una disdetta è nei termini se arriva entro la fine del giorno del termine. */
+function inTermAt(r, when) { const t = termOf(r); return !t || when.getTime() < addDays(t, 1).getTime(); }
+/* Come si arriva, in una riga: «Parta da casa alle…» in auto, «Prenda il bus delle…» con il bus. */
+function goLine(p, who) {
+  const d0 = p.days[0], arr = E.hm(d0.arrive);
+  if (d0.bus) return who === 'anna' ? 'Prende il bus delle <b>' + E.hm(d0.bus.dep) + '</b> e arriva in struttura alle <b>' + arr + '</b>.' : 'Prenda il bus delle <b>' + E.hm(d0.bus.dep) + '</b>: arrivo in struttura alle <b>' + arr + '</b>.';
+  return who === 'anna' ? 'Parte da casa alle <b>' + E.hm(d0.depart) + '</b> e arriva alle <b>' + arr + '</b>.' : 'Parta da casa alle <b>' + E.hm(d0.depart) + '</b> e arrivi alle <b>' + arr + '</b>.';
+}
 
 function pushReminder(i) {
   const p = S.plan, d0 = p.days[0];
-  const dep = E.hm(d0.depart), arr = E.hm(d0.arrive), dt = fLong(WD[d0.d]);
+  const dep = d0.bus ? 'il bus delle <b>' + E.hm(d0.bus.dep) + '</b>' : 'da casa alle <b>' + E.hm(d0.depart) + '</b>';
+  const arr = E.hm(d0.arrive), dt = fLong(WD[d0.d]);
   const multi = p.trips > 1 ? ' (la prima delle ' + p.trips + ' giornate)' : '';
   const stamp = fLong(remDate(i)) + ', ore ' + E.hm(remMin(i));
-  const call = S.channel === 'call';
+  const call = S.channel === 'call', term = termOf();
   let m, c;
   if (i === 1) {
-    m = 'Promemoria: tra 3 giorni, <b>' + dt + '</b>' + multi + ', ha la Sua giornata in struttura. Parta da casa alle <b>' + dep + '</b> e arrivi alle <b>' + arr + '</b>. Viene?';
-    c = 'Promemoria per Maria: tra 3 giorni, <b>' + dt + '</b>' + multi + ', ha la giornata in struttura. Parte da casa alle <b>' + dep + '</b> e arriva alle <b>' + arr + '</b>.';
+    m = 'Promemoria: <b>' + dt + '</b>' + multi + ' ha la Sua giornata in struttura. ' + goLine(p) + (term ? ' Se non può venire, ce lo dica entro <b>' + fLong(term) + '</b>: così il posto va a chi aspetta.' : '') + '</p><p>Viene?';
+    c = 'Promemoria per Maria: <b>' + dt + '</b>' + multi + ' ha la giornata in struttura. ' + goLine(p, 'anna') + (term ? ' Se non può venire, va detto entro <b>' + fLong(term) + '</b>.' : '');
   } else if (i === 2) {
-    m = 'Domani è il giorno' + multi + '. Parta da casa alle <b>' + dep + '</b>. Porti documento d’identità, tessera sanitaria e ricetta.</p><p>Preparazione e indicazioni per arrivare sono nella scheda «Prima di venire» che Le abbiamo mandato con la conferma. Viene?';
-    c = 'Per Maria domani è il giorno' + multi + '. Parte da casa alle <b>' + dep + '</b> e deve portare documento d’identità, tessera sanitaria e ricetta.';
+    m = 'Domani è il giorno' + multi + '. ' + (d0.bus ? 'Prenda ' : 'Parta ') + dep + '. Porti documento d’identità, tessera sanitaria e ricetta.</p><p>Preparazione e indicazioni per arrivare sono nella scheda «Prima di venire» che Le abbiamo mandato con la conferma. Viene?';
+    c = 'Per Maria domani è il giorno' + multi + '. ' + (d0.bus ? 'Prende ' : 'Parte ') + dep + ' e deve portare documento d’identità, tessera sanitaria e ricetta.';
   } else if (i === 3) {
-    m = 'Buongiorno Maria. Oggi è il giorno: parta da casa alle <b>' + dep + '</b>, arrivo in struttura alle <b>' + arr + '</b>. ' + (call ? 'Se tarda, ce lo dica.' : 'Se tarda, ci avvisi qui.');
-    c = 'Oggi è il giorno di Maria: parte da casa alle <b>' + dep + '</b> e arriva in struttura alle <b>' + arr + '</b>.';
+    m = 'Buongiorno Maria. Oggi è il giorno: ' + (d0.bus ? 'bus delle <b>' + E.hm(d0.bus.dep) + '</b>' : 'parta da casa alle <b>' + E.hm(d0.depart) + '</b>') + ', arrivo in struttura alle <b>' + arr + '</b>. ' + (call ? 'Se tarda, ce lo dica.' : 'Se tarda, ci avvisi qui.');
+    c = 'Oggi è il giorno di Maria: ' + (d0.bus ? 'prende il bus delle <b>' + E.hm(d0.bus.dep) + '</b>' : 'parte da casa alle <b>' + E.hm(d0.depart) + '</b>') + ' e arriva in struttura alle <b>' + arr + '</b>.';
   } else {
     m = 'Grazie di essere venuta. Se il medico Le ha indicato un controllo successivo, ' + (call ? 'ci richiami' : 'ci scriva «Controllo»') + ': L’aiutiamo a prenotarlo.</p><p>Com’è andata la giornata di ieri?';
     c = 'Maria ha concluso la giornata. Le abbiamo chiesto com’è andata.';
   }
   sys(stamp);
   S.chat.push({ k: 'text', from: 'org', html: m, call: call });
-  if (S.share.on) { csys(stamp); S.care.push({ k: 'text', from: 'org', html: c }); }
+  if (S.share.on) {
+    csys(stamp); S.care.push({ k: 'text', from: 'org', html: c });
+    if (i === 4) csys('Oggi scade la condivisione del programma di Maria: da domani non vedrai più nulla.');
+  }
 }
 
 /* ---- posti liberati e lista d'attesa ---- */
@@ -1366,28 +1548,38 @@ function lateAnswer(plan, min) {
 }
 function release(kind, by) {
   ui.req = 'maria'; /* quello che Maria fa dal telefono si vede subito nella sua richiesta */
-  const p = S.plan, r = S.rem[S.t], when = REM[S.t].when.toLowerCase() + (r.min ? ', dopo aver avvisato un ritardo di ' + lateTag(r.min) : '');
+  const p = S.plan, r = S.rem[S.t], when = remWhen(S.t).toLowerCase() + (r.min ? ', dopo aver avvisato un ritardo di ' + lateTag(r.min) : '');
+  const at = remAt(S.t);
+  S.inTerm = inTermAt(S, at);
+  const termTxt = rules.cancelWd > 0 ? (S.inTerm ? ', nei termini' : ', dopo il termine per disdire') : '';
   r.st = kind === 'move' ? 'moved' : 'cancelled'; r.by = by; r.ask = false;
   S.day = { arrived: false, done: [], end: false };
-  const fr = makeFreed(p, remAt(S.t));
+  const fr = makeFreed(p, at);
   S.freed = S.freed.concat(fr);
   S.banned = S.banned.concat(E.banKeys(p));
+  setTicket(kind === 'move' ? 'moved' : 'x');
   if (kind === 'cancel') {
     S.phase = 'cancelled';
-    say('org', 'Annullato, grazie dell’avviso: così il posto può essere riassegnato. Se vorrà riprenotare, ci scriva.');
-    logIt(by + ' ha annullato (promemoria «' + when + '»): ' + fr.length + ' posti liberati');
-    if (S.share.on) csys('Maria ha annullato la giornata.');
+    S.reasonAsk = by === 'Anna' ? 'anna' : 'maria'; S.reason = null;
+    say('org', 'Annullato, grazie dell’avviso: così il posto può essere riassegnato. Se vorrà riprenotare, ci scriva.' + (S.reasonAsk === 'maria' ? '</p><p>Se vuole, ci dice perché? Serve solo a organizzarci meglio.' : ''));
+    logIt(by + ' ha annullato (promemoria «' + when + '»' + termTxt + '): ' + fr.length + ' posti liberati');
+    if (S.share.on) {
+      csys('Maria ha annullato la giornata.');
+      if (S.reasonAsk === 'anna') csay('org', 'Grazie dell’avviso. Se vuole, ci dice perché? Serve solo a organizzarci meglio.');
+    }
   } else {
     const old = fLong(WD[p.days[0].d]);
     S.phase = 'requested'; S.checked = false; S.proposal = null; S.plan = null; S.t = 0;
     S.rem = { 1: null, 2: null, 3: null, 4: null };
     say('org', 'Va bene, annulliamo quella giornata. L’operatore Le scrive con un’altra proposta.');
     S.note = by + ' ha chiesto di spostare la giornata di ' + old + ': i posti sono tornati liberi.';
-    logIt(by + ' ha chiesto di spostare (promemoria «' + when + '»): ' + fr.length + ' posti liberati');
+    logIt(by + ' ha chiesto di spostare (promemoria «' + when + '»' + termTxt + '): ' + fr.length + ' posti liberati');
     if (S.share.on) csys('Maria ha chiesto di spostare la giornata.');
     computeOpts();
   }
 }
+/* Il biglietto della giornata in chat ha un timbro: confermato, annullato, spostato. S.tkCur è il biglietto dell'ultima proposta inviata. */
+function setTicket(st) { if (S.tkCur) S.tk[S.tkCur] = st; }
 
 /* ---- azioni: sono le stesse dei pulsanti e dei passi del percorso guidato ---- */
 const ACT = {
@@ -1396,10 +1588,52 @@ const ACT = {
     S.phase = 'requested';
     S.chat.push({ k: 'photo', from: 'me' });
     say('me', 'Buongiorno, ecco le mie tre ricette.');
-    say('org', 'Grazie Maria, ho ricevuto tutto. Un operatore controlla le ricette e Le scrive qui con una proposta.');
+    say('org', 'Grazie Maria, ho ricevuto tutto.</p><p>Prima di tutto, per sicurezza: questo numero è di <b>' + PAT.name + '</b>, di ' + PAT.comune + '?');
     logIt('Richiesta ricevuta dal telefono di Maria');
     ui.req = 'maria';
     computeOpts();
+  },
+  /* Numero verificato al primo contatto: finché la persona non conferma, la proposta non parte (il caso del Garante sull'omonimo). */
+  idv: function (k) {
+    if (S.phase !== 'requested' || S.idv !== null) return;
+    if (k === 'yes') {
+      S.idv = 'ok';
+      say('me', 'Sì, sono io');
+      say('org', 'Grazie. Come verrà in struttura? Così gli orari tengono conto del viaggio.');
+      logIt('Numero verificato da Maria');
+    } else {
+      S.idv = 'no';
+      say('me', 'No, non sono io');
+      say('org', 'Grazie dell’avviso e ci scusi: non scriveremo più a questo numero.');
+      logIt('Numero non confermato: la segreteria controlla i dati prima di scrivere ancora');
+    }
+  },
+  /* Come viene Maria: in auto o con il bus. Senza scelta, quella del percorso guidato (ui.travel, «in auto» all'inizio). */
+  mode: function (k) {
+    k = k === 'bus' || k === 'car' ? k : ui.travel || 'car';
+    if (S.phase !== 'requested' || S.idv !== 'ok' || S.mode) return;
+    S.mode = k; ui.travel = k;
+    say('me', MODES[k]);
+    say('org', (k === 'bus' ? 'Bene: Le proponiamo una giornata che rispetta le corse del bus. ' : 'Bene. ') + 'Un operatore controlla le ricette e Le scrive qui con una proposta.');
+    logIt('Maria viene ' + MODES[k].toLowerCase());
+    computeOpts();
+  },
+  /* L'operatore cambia il modo di viaggio (per esempio dopo una telefonata): le opzioni si ricalcolano. */
+  modeSet: function (k, r) {
+    r = r || S;
+    if (r.phase !== 'requested' || !MODES[k] || r.idv !== 'ok' || r.mode === k) return;
+    r.mode = k; if (r === S) ui.travel = k;
+    logIt('Viaggio segnato dall’operatore: ' + MODES[k].toLowerCase(), r);
+    computeOpts(false, r);
+  },
+  /* Il motivo dell'annullo, facoltativo: solo motivi organizzativi. */
+  reason: function (k, who) {
+    who = who === 'anna' ? 'anna' : 'maria';
+    if (S.phase !== 'cancelled' || S.reason || S.reasonAsk !== who || !REASONS[k]) return;
+    S.reason = k;
+    if (who === 'anna') { csay('me', REASONS[k]); csay('org', 'Grazie, ne teniamo conto.'); }
+    else { say('me', REASONS[k]); say('org', 'Grazie, ne teniamo conto.'); }
+    logIt('Motivo dell’annullo indicato da ' + (who === 'anna' ? 'Anna' : 'Maria') + ': ' + REASONS[k].toLowerCase());
   },
   /* Le azioni della console valgono per la richiesta indicata (r); senza r, per quella di Maria. */
   chk: function (v, r) { (r || S).checked = !!v; },
@@ -1414,21 +1648,24 @@ const ACT = {
   editEnd: function (r) { (r || S).edit = null; },
   approve: function (r) {
     r = r || S;
-    if (r.phase !== 'requested' || !r.checked) return;
+    if (r.phase !== 'requested' || !r.checked || r.idv !== 'ok') return;
     const p = currentPlan(r); if (!p || p.hard) return;
-    const base = baseline(r);
+    const bt = baseTrips(r);
     r.proposal = p; r.phase = 'proposed'; r.calledBack = false; r.note = null; r.edit = null;
     const d0 = p.days[0], f = WD[d0.d];
     if (r === S) {
       let intro;
-      if (p.trips === 1) intro = 'Maria, per le Sue ' + p.items.length + ' prestazioni Le propongo <b>una sola giornata</b>: <b>' + fLong(f) + '</b>. Arriva alle ' + E.hm(d0.arrive) + ' e rientra a casa verso le ' + E.hm(d0.home) + '. Invece di ' + base.trips + ' viaggi ne fa uno.';
-      else if (p.trips < base.trips) intro = 'Maria, Le propongo <b>' + p.trips + ' giornate</b> invece di ' + base.trips + '. Trova gli orari qui sotto.';
+      if (p.trips === 1) intro = 'Maria, per le Sue ' + p.items.length + ' prestazioni Le propongo <b>una sola giornata</b>: <b>' + fLong(f) + '</b>. ' +
+        (d0.bus ? 'Con il bus delle ' + E.hm(d0.bus.dep) + ' arriva in struttura alle ' + E.hm(d0.arrive) + ' e torna con quello delle ' + E.hm(d0.bus.back) + '.' : 'Arriva alle ' + E.hm(d0.arrive) + ' e rientra a casa verso le ' + E.hm(d0.home) + '.') +
+        (bt > 1 ? ' Invece di ' + bt + ' viaggi ne fa uno.' : '');
+      else if (p.trips < bt) intro = 'Maria, Le propongo <b>' + p.trips + ' giornate</b> invece di ' + bt + '. Trova gli orari qui sotto.';
       else intro = 'Maria, Le propongo le prestazioni nelle prime date utili: ' + p.trips + ' giornate.';
-      if (p.trips < base.trips) intro += '</p><p>' + tradeoff(p);
+      if (p.trips < bt) intro += '</p><p>' + tradeoff(p);
       say('org', intro);
-      S.chat.push({ k: 'plan', from: 'org', plan: p });
+      S.tkCur = ++S.tkSeq; S.tk[S.tkCur] = 'sent';
+      S.chat.push({ k: 'plan', from: 'org', plan: p, tk: S.tkCur });
     }
-    logIt('Proposta inviata a ' + r.pat.first + ': ' + (p.trips === 1 ? 'una giornata, ' + fLong(f) : p.trips + ' giornate'), r);
+    logIt('Proposta inviata a ' + r.pat.first + ': ' + (p.trips === 1 ? 'una giornata, ' + fLong(f) : p.trips + ' giornate') + (p.bus ? ', compatibile con il bus' : ''), r);
   },
   /* La risposta del paziente alla proposta. Per Maria arriva dal suo telefono; per le altre richieste la simula la console. */
   patient: function (kind, r) {
@@ -1440,16 +1677,19 @@ const ACT = {
     if (kind === 'confirm') {
       r.phase = 'confirmed'; r.plan = p; r.t = 0; r.rem = { 1: null, 2: null, 3: null, 4: null }; r.day = { arrived: false, done: [], end: false };
       if (m) {
+        setTicket('ok');
         say('me', REPLY.confirm);
-        const d0 = p.days[0], when = [];
+        const d0 = p.days[0], when = [], term = termOf();
         if (remAvail(1)) when.push('<b>' + fLong(remDate(1)) + '</b>');
         if (remAvail(2)) when.push('<b>' + fLong(remDate(2)) + '</b>');
         when.push('la mattina stessa');
-        say('org', 'Perfetto, è confermato: ' + (p.trips > 1 ? 'la prima giornata è ' : '') + '<b>' + fLong(WD[d0.d]) + '</b>, arrivo alle <b>' + E.hm(d0.arrive) + '</b>.</p><p>Che cosa succede adesso: Le scrivo un promemoria ' + joinIt(when) + '. Per ognuno basta un tocco.');
+        say('org', 'Perfetto, è confermato: ' + (p.trips > 1 ? 'la prima giornata è ' : '') + '<b>' + fLong(WD[d0.d]) + '</b>, arrivo alle <b>' + E.hm(d0.arrive) + '</b>.</p><p>Che cosa succede adesso: Le scrivo un promemoria ' + joinIt(when) + '. Per ognuno basta un tocco.' +
+          (term && term.getTime() >= TODAY.getTime() ? ' Se non può venire, ce lo dica entro <b>' + fLong(term) + '</b>.' : ''));
         S.chat.push({ k: 'carry', from: 'org', plan: p });
         if (S.share.on) {
+          S.share.until = addDays(lastDate(), 1);
           csys('Nuovo programma di Maria');
-          S.care.push({ k: 'plan', from: 'org', plan: p });
+          S.care.push({ k: 'plan', from: 'org', plan: p, tk: S.tkCur });
           S.care.push({ k: 'carry', from: 'org', plan: p });
           S.shareAsked = true;
         } else {
@@ -1460,6 +1700,7 @@ const ACT = {
       logIt(nm + ' ha confermato la proposta', r);
       logIt('Scheda «Prima di venire» inviata a ' + nm, r);
     } else if (kind === 'other') {
+      if (m) setTicket('other');
       r.banned = r.banned.concat(E.banKeys(p));
       r.phase = 'requested'; r.checked = false; r.proposal = null;
       if (m) { say('me', REPLY.other); say('org', 'Va bene. L’operatore Le scrive con un’altra proposta.'); }
@@ -1485,30 +1726,33 @@ const ACT = {
     if (!r || r === S || r.phase !== 'confirmed' || !r.plan || passed(r)) return;
     const p = r.plan, nm = r.pat.first, old = fLong(WD[p.days[0].d]);
     const fr = makeFreed(p, nowAt(), r);
+    r.inTerm = inTermAt(r, nowAt());
+    const termTxt = rules.cancelWd > 0 ? (r.inTerm ? ' (nei termini)' : ' (dopo il termine per disdire)') : '';
     r.freed = r.freed.concat(fr);
     r.banned = r.banned.concat(E.banKeys(p));
     if (kind === 'cancel') {
       r.phase = 'cancelled';
-      logIt(nm + ' ha telefonato e annulla la giornata: ' + fr.length + ' posti liberati', r);
+      logIt(nm + ' ha telefonato e annulla la giornata' + termTxt + ': ' + fr.length + ' posti liberati', r);
     } else {
       r.phase = 'requested'; r.checked = false; r.proposal = null; r.plan = null; r.t = 0;
       r.rem = { 1: null, 2: null, 3: null, 4: null };
       r.note = nm + ' ha telefonato per spostare la giornata di ' + old + ': i posti sono tornati liberi.';
-      logIt(nm + ' ha telefonato e chiede di spostare: ' + fr.length + ' posti liberati', r);
+      logIt(nm + ' ha telefonato e chiede di spostare' + termTxt + ': ' + fr.length + ' posti liberati', r);
       computeOpts(false, r);
     }
   },
   shareYes: function (reply, live) {
     if (S.phase !== 'confirmed' || S.share.on) return;
-    S.share = { on: true, reply: !!reply, live: !!live }; S.shareAsked = true;
+    const until = addDays(lastDate(), 1);
+    S.share = { on: true, reply: !!reply, live: !!live, until: until }; S.shareAsked = true;
     say('me', 'Sì, ad Anna');
-    say('org', 'Fatto: Anna riceve il programma. Può togliere la condivisione quando vuole.');
+    say('org', 'Fatto: Anna riceve il programma fino al <b>' + fDay(until) + '</b>, il giorno dopo la giornata; poi la condivisione scade da sola. Può toglierla prima quando vuole.');
     S.care = [];
     csys('Condiviso da Maria, ' + fLong(TODAY));
-    csay('org', 'Maria ha condiviso con Lei il suo programma. Vede date, orari e cosa portare. ' + (live ? 'Il giorno stesso vede a che punto è la giornata. ' : '') + (reply ? 'Può rispondere ai promemoria al posto di Maria.' : 'Ai promemoria risponde solo Maria.'));
-    S.care.push({ k: 'plan', from: 'org', plan: S.plan });
+    csay('org', 'Maria ha condiviso con Lei il suo programma fino al ' + fDay(until) + '. Vede date, orari e cosa portare. ' + (live ? 'Il giorno stesso vede a che punto è la giornata. ' : '') + (reply ? 'Può rispondere ai promemoria al posto di Maria.' : 'Ai promemoria risponde solo Maria.'));
+    S.care.push({ k: 'plan', from: 'org', plan: S.plan, tk: S.tkCur });
     S.care.push({ k: 'carry', from: 'org', plan: S.plan });
-    logIt('Programma condiviso con Anna (' + (reply ? 'può rispondere' : 'sola lettura') + (live ? ', segue la giornata' : '') + ')');
+    logIt('Programma condiviso con Anna fino al ' + fDay(until) + ' (' + (reply ? 'può rispondere' : 'sola lettura') + (live ? ', segue la giornata' : '') + ')');
     ui.careSeen = false; ui.consent = false;
   },
   shareNo: function () {
@@ -1531,7 +1775,7 @@ const ACT = {
     for (let i = S.t + 1; i <= k; i++) {
       const prev = S.rem[i - 1];
       if (prev) prev.ask = false;
-      if (prev && prev.st === 'sent') { prev.st = 'noreply'; logIt('Nessuna risposta al promemoria «' + REM[i - 1].when.toLowerCase() + '»'); }
+      if (prev && prev.st === 'sent') { prev.st = 'noreply'; logIt('Nessuna risposta al promemoria «' + remWhen(i - 1).toLowerCase() + '»'); }
       if (!remAvail(i)) { S.rem[i] = null; continue; }
       S.rem[i] = { st: 'sent', by: null };
       pushReminder(i);
@@ -1544,7 +1788,7 @@ const ACT = {
     if (!keys || keys.indexOf(kind) < 0) return;
     const r = S.rem[S.t];
     if (who === 'anna' && !(S.share.on && S.share.reply && S.t <= 3)) return;
-    const by = who === 'anna' ? 'Anna' : 'Maria', when = REM[S.t].when.toLowerCase();
+    const by = who === 'anna' ? 'Anna' : 'Maria', when = remWhen(S.t).toLowerCase();
     const pressed = keys.indexOf(kind) + 1, call = callMode() && who === 'maria';
     if (who === 'anna') { sys('Anna ha risposto per Lei: «' + REPLY[kind] + '»'); csay('me', REPLY_C[kind]); }
     else { say('me', call ? 'Tasto <b>' + pressed + '</b>: ' + REPLY[kind] : REPLY[kind]); if (S.share.on && S.t <= 3) csys('Maria ha risposto: «' + REPLY[kind] + '»'); }
@@ -1576,7 +1820,7 @@ const ACT = {
     const r = S.rem[i];
     if (!r || r.st !== 'noreply' || (i !== 1 && i !== 2)) return;
     r.st = 'confirmed'; r.by = 'operatore, a voce';
-    logIt('Risposta a voce registrata: confermato («' + REM[i].when.toLowerCase() + '»)');
+    logIt('Risposta a voce registrata: confermato («' + remWhen(i).toLowerCase() + '»)');
   },
   /* Maria sceglie come ricevere i promemoria: messaggi o telefonata (una voce automatica, risposta con i tasti 1, 2, 3). */
   channel: function () {
@@ -1639,42 +1883,48 @@ const TAGS = ['A', 'B', 'C'];
 const isNarrow = function () { return window.matchMedia('(max-width: 999px)').matches; };
 
 /* ---- percorso guidato: ogni scena riparte da uno stato noto, quindi "Indietro" e "Avanti" non lasciano incoerenze ---- */
+/* Gli stati di partenza delle scene: ogni scena ripete i passi di quelle prima. ['mode'] senza valore usa la scelta fatta nella prima scena. */
+const ST_START = [['send'], ['idv', 'yes'], ['mode']];
+const ST_PROPOSED = ST_START.concat([['chk', true], ['approve']]);
+const ST_SHARED = ST_PROPOSED.concat([['patient', 'confirm'], ['shareYes', true, true]]);
+const ST_CANCEL = ST_SHARED.concat([['time', 1], ['reply', 'confirm'], ['time', 2], ['reply', 'cancel'], ['reply', 'cancelyes']]);
+const ST_OFFERS = ST_CANCEL.concat([['reason', 'travel'], ['offer', 'CAR'], ['offerReply', 'CAR', true], ['offer', 'ECG'], ['offerReply', 'ECG', true]]);
 const SCENES = [
   { title: 'La richiesta', icon: 'image', view: 'patient', phone: 'patient',
-    text: 'Maria vive a Rionero in Vulture e ha tre ricette: un prelievo, un elettrocardiogramma e una visita cardiologica. Scrive alla struttura dal telefono che usa già, senza installare nulla.',
-    hint: 'Nel telefono tocca «Invia la foto della ricetta».',
-    done: function () { return S.phase !== 'start'; },
+    text: 'Maria vive a Rionero in Vulture e ha tre ricette: un prelievo, un elettrocardiogramma e una visita cardiologica. Scrive alla struttura dal telefono che usa già, senza installare nulla. Per sicurezza la struttura le chiede di confermare che il numero è suo, poi come verrà: in auto o con il bus.',
+    hint: 'Nel telefono tocca «Invia la foto della ricetta», poi «Sì, sono io» e scegli come viene Maria.',
+    done: function () { return S.idv === 'no' || (S.idv === 'ok' && !!S.mode); },
     setup: [] },
   { title: 'La proposta', icon: 'route', view: 'console',
-    text: 'L’operatore controlla la ricetta e sceglie le prestazioni dal catalogo della struttura. Il sistema confronta agende e regole e mostra tre modi di organizzarle, ciascuno con i suoi viaggi, le ore di guida e i giorni di attesa in più. L’operatore decide. Nell’elenco ci sono anche Franco ed Elena, due richieste già in corso: si aprono e si gestiscono allo stesso modo.',
+    text: 'L’operatore controlla la ricetta e sceglie le prestazioni dal catalogo della struttura. Il sistema confronta agende e regole e mostra tre modi di organizzarle, ciascuno con i suoi viaggi, le ore di viaggio e i giorni di attesa in più. Per chi viene con il bus, le giornate rispettano le corse. L’operatore decide. Nell’elenco ci sono anche Franco ed Elena, due richieste già in corso (Elena viene con il bus): si aprono e si gestiscono allo stesso modo.',
     hint: 'Spunta «Ho controllato la ricetta» e tocca «Approva e invia a Maria».',
     done: function () { return ['proposed', 'confirmed', 'cancelled', 'done'].indexOf(S.phase) >= 0; },
-    setup: [['send']] },
+    setup: ST_START },
   { title: 'La conferma', icon: 'phone', view: 'patient', phone: 'patient',
-    text: 'Maria riceve una sola giornata, con un’unica ora di arrivo, e risponde con un tocco. La conferma le dice la data e quando arriveranno i promemoria. Con la conferma le arriva anche la scheda «Prima di venire»: che cosa portare, la preparazione, come arrivare. I testi li ha scritti la struttura. Poi Maria può far arrivare il programma ad Anna, sua figlia, scegliendo che cosa può fare.',
+    text: 'Maria riceve la sua giornata come un biglietto: una data, un’unica ora di arrivo, le prestazioni in fila. Risponde con un tocco e il biglietto si timbra. La conferma le dice quando arriveranno i promemoria e il termine per disdire; con lei arriva la scheda «Prima di venire», scritta dalla struttura. Poi Maria può far arrivare il programma ad Anna, sua figlia, scegliendo che cosa può fare: la condivisione scade da sola il giorno dopo la giornata.',
     hint: 'Tocca «Confermo», poi «Sì, ad Anna». Nella finestra scegli che cosa può fare Anna e tocca «Condividi con Anna».',
     done: function () { return S.phase === 'confirmed' ? S.shareAsked : ['cancelled', 'done'].indexOf(S.phase) >= 0; },
-    setup: [['send'], ['chk', true], ['approve']] },
+    setup: ST_PROPOSED },
   { title: 'I promemoria', icon: 'bell', view: 'patient', phone: 'patient',
-    text: 'Prima della giornata arrivano promemoria con risposta in un tocco, oppure con una telefonata automatica e risposta a tasti, se Maria la preferisce. Qui ha già condiviso il programma con Anna: può rispondere al suo posto e seguire la giornata. Se nessuno risponde, la console lo segnala. La mattina stessa Maria può avvisare che tarda; prima di annullare, il telefono chiede conferma. Quando Maria arriva, la segreteria tocca «arrivo» e «concluso» e Maria e Anna vedono a che punto è la giornata.',
+    text: 'Il primo promemoria arriva prima del termine per disdire e lo dice: se Maria non può venire, il posto va in tempo a un’altra persona. Si risponde con un tocco, oppure con una telefonata automatica a tasti, se Maria la preferisce. Qui ha già condiviso il programma con Anna: può rispondere al suo posto e seguire la giornata. Se nessuno risponde, la console lo segnala. La mattina stessa Maria può avvisare che tarda; prima di annullare, il telefono chiede conferma. Quando Maria arriva, la segreteria segna l’arrivo e le prestazioni concluse, e Maria e Anna vedono a che punto è la giornata.',
     hint: 'Sotto il telefono usa «Simula il tempo» e rispondi ai messaggi; prova «Preferisco la telefonata». Per vedere il telefono di Anna tocca la scheda «Anna». Alla mattina, in «Struttura», segna l’arrivo e le prestazioni concluse.',
     done: function () { return S.t >= 2 || ['cancelled', 'done'].indexOf(S.phase) >= 0; },
-    setup: [['send'], ['chk', true], ['approve'], ['patient', 'confirm'], ['shareYes', true, true]] },
+    setup: ST_SHARED },
   { title: 'Se qualcuno annulla', icon: 'swap', view: 'console', tab: 'req',
-    text: 'Il giorno prima Maria risponde «Non posso venire» e, alla domanda di conferma, «Sì, annulla». I tre posti tornano liberi e, per ognuno, il sistema indica chi è in lista d’attesa e fa in tempo ad arrivare, tenendo conto del viaggio. L’operatore decide a chi offrirlo. Succede anche se qualcuno telefona: apri Franco e registra la telefonata, i suoi posti entrano nella stessa lista d’attesa e la stessa persona non viene proposta due volte.',
+    text: 'Il giorno prima, ormai oltre il termine per disdire, Maria risponde «Non posso venire» e, alla domanda di conferma, «Sì, annulla». I tre posti tornano liberi lo stesso e, per ognuno, il sistema indica chi è in lista d’attesa e fa in tempo ad arrivare, tenendo conto del viaggio. L’operatore decide a chi offrirlo. Maria può dire perché annulla, scegliendo tra motivi organizzativi. Succede anche se qualcuno telefona: apri Franco e registra la telefonata, i suoi posti entrano nella stessa lista d’attesa e la stessa persona non viene proposta due volte.',
     hint: 'In console tocca «Offri il posto», poi simula la risposta di chi riceve l’offerta. Prova anche ad aprire Franco e a registrare la sua telefonata.',
     done: function () { return S.freed.some(function (s) { return s.status === 'assigned'; }); },
-    setup: [['send'], ['chk', true], ['approve'], ['patient', 'confirm'], ['shareYes', true, true], ['time', 1], ['reply', 'confirm'], ['time', 2], ['reply', 'cancel'], ['reply', 'cancelyes']] },
+    setup: ST_CANCEL },
   { title: 'Le regole', icon: 'sliders', view: 'console', tab: 'rules',
-    text: 'Le regole le scrive la struttura e il sistema le applica. Cambiane una e le proposte si ricalcolano. Qui la struttura scrive anche i testi della scheda «Prima di venire»: quello che scrive compare nel telefono di Maria.',
+    text: 'Le regole le scrive la struttura e il sistema le applica: durate, pause, il termine per disdire, le corse del bus. Cambiane una e le proposte si ricalcolano. Qui la struttura scrive anche i testi della scheda «Prima di venire»: quello che scrive compare nel telefono di Maria.',
     hint: 'In «Regole» porta la pausa massima a 30 minuti e guarda l’anteprima. In fondo apri «Testi della scheda» e cambia una riga. Poi apri «Agenda».',
     done: function () { return ui.tab === 'agenda' || ui.tab === 'kpi'; },
-    setup: [['send'], ['chk', true], ['approve'], ['patient', 'confirm'], ['shareYes', true, true], ['time', 1], ['reply', 'confirm'], ['time', 2], ['reply', 'cancel'], ['reply', 'cancelyes'], ['offer', 'CAR'], ['offerReply', 'CAR', true], ['offer', 'ECG'], ['offerReply', 'ECG', true]] },
+    setup: ST_OFFERS },
   { title: 'Dove manca un posto', icon: 'cal', view: 'console', tab: 'agenda',
-    text: 'Il sistema confronta le richieste dell’ultimo mese (inventate) con l’agenda e con le regole, e indica dove un posto in più accorcerebbe l’attesa o toglierebbe un viaggio. Se la scena precedente ha stretto le regole, i suggerimenti cambiano. Il posto lo apre la struttura: il sistema non scrive nell’agenda.',
-    hint: 'Scegli un suggerimento e guarda l’agenda. Per finire apri «Indicatori»: mostrano che cosa si misurerà nel pilota.',
+    text: 'Il sistema confronta le richieste dell’ultimo mese (inventate) con l’agenda e con le regole, e indica dove un posto in più accorcerebbe l’attesa o toglierebbe un viaggio. Se la scena precedente ha stretto le regole, i suggerimenti cambiano. Il posto lo apre la struttura: il sistema non scrive nell’agenda. Nel pilota l’agenda arriva da file: qui puoi caricarne una in CSV e scaricare le giornate confermate.',
+    hint: 'Scegli un suggerimento e guarda l’agenda. Prova «Scarica il modello» e «Carica un’agenda». Per finire apri «Indicatori»: mostrano che cosa si misurerà nel pilota.',
     done: function () { return ui.tab === 'kpi'; },
-    setup: [['send'], ['chk', true], ['approve'], ['patient', 'confirm'], ['shareYes', true, true], ['time', 1], ['reply', 'confirm'], ['time', 2], ['reply', 'cancel'], ['reply', 'cancelyes'], ['offer', 'CAR'], ['offerReply', 'CAR', true], ['offer', 'ECG'], ['offerReply', 'ECG', true]] }
+    setup: ST_OFFERS }
 ];
 
 function setPhone(p) { ui.phone = p; if (ui.view !== 'console') ui.view = p; if (p === 'care') ui.careSeen = true; }
@@ -1712,28 +1962,44 @@ function carryCard(codes, openAll) {
   const prep = E.CODES.filter(function (c) { return codes.indexOf(c) >= 0; }).map(function (c) {
     return '<div><dt>' + E.NAMES[c] + '</dt><dd data-infotxt="prep.' + c + '">' + esc(infoText('prep.' + c)) + '</dd></div>';
   }).join('');
-  /* Nel telefono «Cosa portare» si legge subito e le altre tre voci si aprono a richiesta: la scheda resta corta e sta nello schermo insieme alla domanda che segue. */
-  return '<div class="carry"><div class="carry-t">Prima di venire</div>' +
-    '<p class="bring"><b>Cosa portare</b>Documento d’identità, tessera sanitaria e ricetta, per le prestazioni SSN.</p>' +
+  /* Nel telefono «Cosa portare» si legge subito, come tre cose da mettere in borsa; le altre tre voci si aprono a richiesta. */
+  return '<div class="carry"><div class="carry-t">' + ic('list') + 'Prima di venire</div>' +
+    '<div class="bring"><b>Cosa portare</b><ul class="bag"><li>' + ic('idcard') + 'Documento d’identità</li><li>' + ic('card') + 'Tessera sanitaria</li><li>' + ic('doc') + 'Ricetta, per le prestazioni SSN</li></ul></div>' +
     '<div class="acc"><details' + op + '><summary>Preparazione</summary><div><dl>' + prep + '</dl></div></details>' +
     '<details' + op + '><summary>Come arrivare</summary><div><p data-infotxt="arrive">' + esc(infoText('arrive')) + '</p></div></details>' +
     '<details' + op + '><summary>Se arriva in ritardo</summary><div><p data-infotxt="late">' + esc(infoText('late')) + '</p></div></details></div></div>';
 }
 function planCodes(plan) { return plan.items.map(function (it) { return it.code; }); }
 
-function planCard(plan) {
-  const T = plan.T;
+/* La giornata proposta come un biglietto: data, partenza e arrivo in grande, poi le tappe. Con il bus le tappe sono quelle delle corse.
+   Il timbro (confermato, annullato…) si accende in renderPhones secondo lo stato del biglietto. */
+const STAMP = { ok: 'Confermato', x: 'Annullato', moved: 'Spostato', other: 'Sostituito' };
+function planCard(plan, comune) {
+  comune = comune || PAT.comune;
   return plan.days.map(function (day, di) {
-    const steps = [];
-    steps.push('<li class="st travel"><time>' + E.hm(day.depart) + '</time><b>Partenza da ' + esc(PAT.comune) + '</b><small>' + T + '′ di viaggio, più ' + day.margin + '′ di margine</small></li>');
+    const steps = [], b = day.bus, T = day.T;
+    if (b) {
+      steps.push('<li class="st travel bus"><time>' + E.hm(b.dep) + '</time><b>Bus da ' + esc(comune) + '</b><small>corsa d’esempio, ' + fDur(b.ride) + '</small></li>');
+      steps.push('<li class="st travel"><time>' + E.hm(b.arr) + '</time><b>Alla fermata</b><small>' + b.walk + '′ a piedi fino all’ingresso</small></li>');
+    } else {
+      steps.push('<li class="st travel"><time>' + E.hm(day.depart) + '</time><b>Partenza da ' + esc(comune) + '</b><small>' + T + '′ di viaggio, più ' + day.margin + '′ di margine</small></li>');
+    }
     steps.push('<li class="st arrive"><time>' + E.hm(day.arrive) + '</time><b>Arrivo e accettazione</b><small>Un’unica ora di arrivo</small></li>');
     day.items.forEach(function (it, i) {
       if (i > 0 && it.gap > 0) steps.push('<li class="st pause">pausa di ' + it.gap + '′</li>');
       steps.push('<li class="st appt ' + CLS[it.code] + '"><time>' + E.hm(it.start) + '</time><b>' + E.NAMES[it.code] + '</b><small>' + (it.end - it.start) + '′</small></li>');
     });
-    steps.push('<li class="st home"><time>' + E.hm(day.home) + '</time><b>Rientro a casa</b><small>orario indicativo</small></li>');
-    return '<div class="day"><div class="day-top"><span class="day-date">' + fLong(WD[day.d]) + '</span><span class="tag">' + (plan.trips === 1 ? 'Un solo viaggio' : 'Giornata ' + (di + 1) + ' di ' + plan.trips) + '</span></div>' +
-      '<ol class="steps">' + steps.join('') + '</ol><p class="day-sum">Fuori casa circa ' + fDur(day.out) + ' · guida ' + fDur(2 * T) + '</p></div>';
+    if (b) {
+      steps.push('<li class="st travel bus"><time>' + E.hm(b.back) + '</time><b>Bus di ritorno</b><small>' + (b.wait ? 'attesa alla fermata ' + fDur(b.wait) : 'subito dopo l’ultima prestazione') + '</small></li>');
+      steps.push('<li class="st home"><time>' + E.hm(day.home) + '</time><b>A casa</b><small>orario della corsa</small></li>');
+    } else {
+      steps.push('<li class="st home"><time>' + E.hm(day.home) + '</time><b>Rientro a casa</b><small>orario indicativo</small></li>');
+    }
+    const lead = b ? '<div><small>Bus</small><b>' + E.hm(b.dep) + '</b><span>da ' + esc(comune) + '</span></div>' : '<div><small>Partenza</small><b>' + E.hm(day.depart) + '</b><span>da ' + esc(comune) + '</span></div>';
+    return '<div class="ticket day"><div class="tk-top"><span class="tk-brand">' + ic('route') + 'Un solo viaggio</span><span class="tk-n">' + (plan.trips === 1 ? '1 viaggio' : 'Giornata ' + (di + 1) + ' di ' + plan.trips) + '</span></div>' +
+      '<div class="tk-body"><div class="day-top"><span class="day-date">' + fLong(WD[day.d]) + '</span><span class="stamp" aria-hidden="true" hidden></span></div>' +
+      '<div class="tk-big">' + lead + '<i aria-hidden="true">' + ic(b ? 'bus' : 'car') + '</i><div><small>Arrivo</small><b>' + E.hm(day.arrive) + '</b><span>in struttura</span></div></div>' +
+      '<ol class="steps">' + steps.join('') + '</ol><p class="day-sum">Fuori casa circa ' + fDur(day.out) + ' · ' + (b ? 'in bus ' + fDur(2 * b.ride) : 'guida ' + fDur(2 * T)) + '</p></div></div>';
   }).join('');
 }
 
@@ -1741,18 +2007,23 @@ function dayBar(day, scale) {
   const out = day.out, w = function (m) { return (m / out * 100).toFixed(3) + '%'; };
   const first = day.items[0], last = day.items[day.items.length - 1];
   const seg = ['<i class="t" style="width:' + w(day.arrive - day.depart) + '"></i>', '<i class="a" style="width:' + w(first.start - day.arrive) + '"></i>'];
-  const lab = ['viaggio e margine ' + fDur(day.arrive - day.depart)];
+  const lab = [(day.bus ? 'bus e tratto a piedi ' : 'viaggio e margine ') + fDur(day.arrive - day.depart)];
   day.items.forEach(function (it, i) {
     if (i > 0 && it.gap > 0) { seg.push('<i class="g" style="width:' + w(it.gap) + '"></i>'); lab.push('pausa ' + it.gap + '′'); }
     seg.push('<i class="p ' + CLS[it.code] + '" style="width:' + w(it.end - it.start) + '"></i>');
     lab.push(E.NAMES[it.code].toLowerCase() + ' ' + E.hm(it.start));
   });
-  seg.push('<i class="t" style="width:' + w(day.home - last.end) + '"></i>');
-  lab.push('rientro');
+  if (day.bus) {
+    seg.push('<i class="a" style="width:' + w(day.bus.back - last.end) + '"></i>', '<i class="t" style="width:' + w(day.home - day.bus.back) + '"></i>');
+    lab.push('attesa del bus ' + fDur(day.bus.back - last.end), 'rientro in bus');
+  } else {
+    seg.push('<i class="t" style="width:' + w(day.home - last.end) + '"></i>');
+    lab.push('rientro');
+  }
   return '<div class="bar" role="img" aria-label="Fuori casa ' + fDur(out) + ': ' + esc(lab.join(', ')) + '" style="width:' + (out / scale * 100).toFixed(2) + '%">' + seg.join('') + '</div>';
 }
-function legend() {
-  return '<div class="legend" aria-hidden="true"><span><i class="t"></i>Viaggio e margine</span><span><i class="a"></i>Anticipo</span>' +
+function legend(bus) {
+  return '<div class="legend" aria-hidden="true"><span><i class="t"></i>' + (bus ? 'Bus e tratto a piedi' : 'Viaggio e margine') + '</span><span><i class="a"></i>' + (bus ? 'Anticipo e attese' : 'Anticipo') + '</span>' +
     E.CODES.map(function (c) { return '<span class="' + CLS[c] + '"><i></i>' + E.SHORT[c] + '</span>'; }).join('') + '<span>Linea sottile: pausa</span></div>';
 }
 function scaleOf(list) {
@@ -1762,9 +2033,9 @@ function scaleOf(list) {
 }
 function optBody(p, scale) {
   let h = '<div class="opt-days">' + p.days.map(function (d) {
-    return '<div class="opt-day"><div class="l"><b>' + fShort(WD[d.d]) + '</b><span>arrivo ' + E.hm(d.arrive) + ' · ' + d.items.map(function (it) { return E.SHORT[it.code] + ' ' + E.hm(it.start); }).join(' · ') + '</span></div>' + dayBar(d, scale) + '</div>';
+    return '<div class="opt-day"><div class="l"><b>' + fShort(WD[d.d]) + '</b><span>' + (d.bus ? 'bus ' + E.hm(d.bus.dep) + ' · ' : '') + 'arrivo ' + E.hm(d.arrive) + ' · ' + d.items.map(function (it) { return E.SHORT[it.code] + ' ' + E.hm(it.start); }).join(' · ') + (d.bus ? ' · ritorno ' + E.hm(d.bus.back) : '') + '</span></div>' + dayBar(d, scale) + '</div>';
   }).join('') + '</div>';
-  h += '<div class="opt-meta"><span><b>' + p.trips + '</b> ' + pl(p.trips, 'viaggio', 'viaggi') + '</span><span>guida <b>' + fDur(p.drive) + '</b></span><span>fuori casa <b>' + fDur(p.out) + '</b></span></div>';
+  h += '<div class="opt-meta"><span><b>' + p.trips + '</b> ' + pl(p.trips, 'viaggio', 'viaggi') + '</span><span>' + (p.bus ? 'in bus' : 'guida') + ' <b>' + fDur(p.drive) + '</b></span><span>fuori casa <b>' + fDur(p.out) + '</b></span></div>';
   h += '<p class="opt-trade">' + tradeoff(p) + '</p>';
   return h;
 }
@@ -1774,7 +2045,7 @@ function bubble(m, anim, last) {
   const a = anim ? ' pop' : '';
   if (m.k === 'sys') return '<div class="sysmsg' + a + '">' + m.html + '</div>';
   if (m.k === 'photo') return '<div class="msg me' + a + '"><div class="rx">' + ic('image') + '<b>Foto della ricetta</b><small>Segnaposto: nessun dato reale</small></div></div>';
-  if (m.k === 'plan') return '<div class="msg org card' + a + '">' + planCard(m.plan) + '</div>';
+  if (m.k === 'plan') return '<div class="msg org card tkmsg' + a + '"' + (m.tk ? ' data-tk="' + m.tk + '"' : '') + '>' + planCard(m.plan) + '</div>';
   if (m.k === 'carry') return '<div class="msg org card' + a + '">' + carryCard(planCodes(m.plan)) + '</div>';
   if (m.call) {
     /* Telefonata automatica: la voce legge il messaggio e poi i tasti da premere (solo nell'ultimo, che è quello a cui si risponde). */
@@ -1783,6 +2054,16 @@ function bubble(m, anim, last) {
     return '<div class="msg org call' + a + '"><div class="call-h">' + ic('phone') + '<span>Chiamata automatica</span><button type="button" class="listen" data-act="listen">' + ic('sound') + '<span>Ascolta</span></button></div><div class="call-t"><p>' + m.html + '</p>' + leg + '</div></div>';
   }
   return '<div class="msg ' + m.from + a + '"><p>' + m.html + '</p></div>';
+}
+/* Il timbro sui biglietti: si accende quando la giornata è confermata, annullata, spostata o sostituita da un'altra proposta. */
+function stampTickets(root) {
+  $$(root + ' .tkmsg[data-tk]').forEach(function (el) {
+    const st = S.tk[el.dataset.tk], txt = STAMP[st] || '';
+    $$('.stamp', el).forEach(function (s) {
+      if ((s.dataset.st || '') === (st || '')) return;
+      s.dataset.st = st || ''; s.className = 'stamp st-' + (st || 'none'); s.textContent = txt; s.hidden = !txt;
+    });
+  });
 }
 /* Inserisco solo i messaggi nuovi. Poi, a layout finito, scorro: se l'ultimo messaggio è più alto della finestra (la giornata proposta) ne mostro l'inizio, altrimenti resto in fondo. */
 function syncChat(el, list) {
@@ -1814,12 +2095,20 @@ function replyBtns(reps, labels, who, hintFirst) {
   if (S.t === 4) return '<div class="qr-row">' + reps.map(function (k, i) { return mk(k, i, 'big'); }).join('') + '</div>';
   return mk(reps[0], 0, 'primary big qr') + (reps.length > 1 ? '<div class="qr-row">' + reps.slice(1).map(function (k, i) { return mk(k, i + 1, 'big'); }).join('') + '</div>' : '');
 }
+/* I motivi dell'annullo: quattro tasti, nessun campo libero. */
+function reasonBtns(who) {
+  return '<div class="qr-grid" role="group" aria-label="Perché annulla (facoltativo)">' + Object.keys(REASONS).map(function (k) { return B('reason', REASONS[k], 'big', k === 'travel' ? 'bus' : '', { data: { k: k, who: who } }); }).join('') + '</div>';
+}
 function trayPatient() {
   const goC = B('view', 'Vai alla console', 'ghost qr only-narrow', 'build', { data: { v: 'console' } });
   const keys = replyKeys();
   switch (S.phase) {
     case 'start': return B('send', 'Invia la foto della ricetta', 'primary big qr', 'image', { hint: ui.scene === 0 });
-    case 'requested': return '<p class="none">L’operatore sta controllando le ricette. Guarda la sua schermata nella console.</p>' + goC;
+    case 'requested':
+      if (S.idv === null) return B('idv', 'Sì, sono io', 'primary big qr', 'check', { hint: ui.scene === 0, data: { k: 'yes' } }) + B('idv', 'No, non sono io', 'ghost qr', 'x', { data: { k: 'no' } });
+      if (S.idv === 'no') return '<p class="none">Conversazione sospesa: la segreteria controlla i dati prima di scrivere ancora.</p>' + goC;
+      if (!S.mode) return '<p class="ask">Come verrà in struttura?</p><div class="qr-row">' + B('mode', MODES.car, 'big', 'car', { hint: ui.scene === 0, data: { k: 'car' } }) + B('mode', MODES.bus, 'big', 'bus', { hint: ui.scene === 0, data: { k: 'bus' } }) + '</div>';
+      return '<p class="none">L’operatore sta controllando le ricette. Guarda la sua schermata nella console.</p>' + goC;
     case 'proposed':
       return B('p-confirm', 'Confermo', 'primary big qr', 'check', { hint: ui.scene === 2 }) +
         '<div class="qr-row">' + B('p-other', 'Altra proposta', 'big', 'swap') + (S.calledBack ? '' : B('p-operator', 'Parlo con un operatore', 'big', 'user')) + '</div>';
@@ -1827,7 +2116,9 @@ function trayPatient() {
       if (keys) return replyBtns(keys, REPLY, 'maria', ui.scene === 3 && S.rem[S.t].st === 'sent' && !S.rem[S.t].ask);
       if (!S.shareAsked) return '<div class="qr-row">' + B('share-open', 'Sì, ad Anna', 'primary big', 'users', { hint: ui.scene === 2 }) + B('share-no', 'No, grazie', 'big') + '</div>';
       return '<p class="none">' + (S.day.end ? 'Giornata conclusa. Con «Simula il tempo» arriva il messaggio del giorno dopo.' : S.day.arrived ? 'È in corso la giornata in struttura. Qui sopra si vede a che punto è.' : S.t === 0 ? 'Il programma è confermato. Con «Simula il tempo» qui sotto arrivano i promemoria.' : 'Nessuna risposta da dare ora. Con «Simula il tempo» arriva il prossimo messaggio.') + '</p>' + chanBtn();
-    case 'cancelled': return '<p class="none">Giornata annullata. I posti liberati sono nella console.</p>' + goC;
+    case 'cancelled':
+      if (S.reasonAsk === 'maria' && !S.reason) return reasonBtns('maria');
+      return '<p class="none">Giornata annullata. I posti liberati sono nella console.</p>' + goC;
     case 'done': return '<p class="none">Percorso concluso. Grazie, Maria.</p>';
   }
   return '';
@@ -1840,6 +2131,7 @@ function chanBtn() {
 }
 function trayCare() {
   if (!S.share.on) return '<p class="none">Nessun messaggio da gestire.</p>';
+  if (S.phase === 'cancelled' && S.reasonAsk === 'anna' && !S.reason) return reasonBtns('anna');
   const keys = replyKeys();
   if (keys) {
     if (S.share.reply && S.t <= 3) return replyBtns(keys, REPLY_C, 'anna', false);
@@ -1848,11 +2140,13 @@ function trayCare() {
   return '<p class="none">Nessuna risposta da dare ora.</p>';
 }
 function sheetHtml() {
+  const until = S.plan ? fDay(addDays(lastDate(), 1)) : '';
   return '<div class="in" role="dialog" aria-modal="true" aria-labelledby="shT"><h3 id="shT">Condividere il programma con Anna?</h3>' +
     '<p>Anna è Sua figlia. Scelga che cosa può fare: può cambiare idea in ogni momento.</p>' +
     '<label class="chk locked"><input type="checkbox" checked disabled><span>Vede date, orari e cosa portare</span></label>' +
     '<label class="chk"><input type="checkbox" id="chkLive"><span>Vede a che punto è la giornata: l’arrivo e le prestazioni concluse</span></label>' +
     '<label class="chk"><input type="checkbox" id="chkReply"><span>Può rispondere ai promemoria al posto Suo</span></label>' +
+    '<p class="until">' + ic('clock') + '<span>Vale fino al <b>' + until + '</b>, il giorno dopo la giornata: poi scade da sola.</span></p>' +
     '<p>Anna non vede la Sua ricetta né i Suoi messaggi con la struttura.</p>' +
     '<div class="actions">' + B('share-save', 'Condividi con Anna', 'primary big', 'check') + B('share-cancel', 'Annulla', 'big', 'x') + '</div></div>';
 }
@@ -1865,7 +2159,7 @@ function timebar() {
   for (let k = 1; k <= 4; k++) {
     const dis = !on || k <= S.t || (k === 1 && !remAvail(1));
     const done = k <= S.t && S.plan && remAvail(k);
-    h += '<button type="button" class="chip' + (done ? ' done' : '') + (ui.scene === 3 && on && k === S.t + 1 && (S.t === 0 || nextOk) && !dis ? ' is-hint' : '') + '" data-act="time" data-k="' + k + '"' + (dis ? ' disabled' : '') + '>' + (done ? ic('check') : '') + REM[k].when + '</button>';
+    h += '<button type="button" class="chip' + (done ? ' done' : '') + (ui.scene === 3 && on && k === S.t + 1 && (S.t === 0 || nextOk) && !dis ? ' is-hint' : '') + '" data-act="time" data-k="' + k + '"' + (dis ? ' disabled' : '') + '>' + (done ? ic('check') : '') + remWhen(k) + '</button>';
   }
   return h + '</div>';
 }
@@ -1905,13 +2199,31 @@ function statusPill(r) {
 function inboxRows() {
   return reqList().map(function (r) {
     const on = r.id === ui.req, n = r.pat.codes.length;
-    return '<button type="button" class="row' + (on ? ' is-sel' : '') + '" data-act="open-req" data-r="' + r.id + '"' + (on ? ' aria-current="true"' : '') + '><b>' + r.pat.name + '</b><span class="s">' + r.pat.comune + ' · ' + n + ' ' + pl(n, 'prestazione', 'prestazioni') + '</span>' + statusPill(r) + '</button>';
+    const ini = r.pat.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    return '<button type="button" class="row' + (on ? ' is-sel' : '') + '" data-act="open-req" data-r="' + r.id + '"' + (on ? ' aria-current="true"' : '') + '><span class="ini" aria-hidden="true">' + ini + '</span><span class="rt"><b>' + r.pat.name + '</b><span class="s">' + r.pat.comune + ' · ' + n + ' ' + pl(n, 'prestazione', 'prestazioni') + (modeOf(r) === 'bus' ? ' · in bus' : '') + '</span>' + statusPill(r) + '</span></button>';
   }).join('');
 }
 function dHead(r, sub, pillHtml) {
   return '<div class="d-head"><div><h2>' + r.pat.name + '</h2><p>' + sub + '</p></div>' + pillHtml + '</div>';
 }
-function subLine(r) { return r.pat.comune + ' · ' + rules.travel[r.pat.comune] + '′ dalla struttura (tempo d’esempio)'; }
+function subLine(r) {
+  const b = busOf(r);
+  return r.pat.comune + ' · ' + (b ? 'con il bus delle ' + b.dep + ' (corsa d’esempio)' : rules.travel[r.pat.comune] + '′ in auto dalla struttura (tempo d’esempio)');
+}
+/* Numero verificato e modo di viaggio, sotto il nome della richiesta. */
+function idLine(r) {
+  const v = r.idv === 'ok' ? pill('ok', 'shield', 'Numero verificato') : r.idv === 'no' ? pill('crit', 'x', 'Numero non confermato') : pill('wait', 'clock', 'Numero da verificare');
+  const m = r.mode ? pill('info', modeOf(r) === 'bus' ? 'bus' : 'car', MODES[modeOf(r)]) : pill('', 'clock', 'Viaggio da indicare');
+  return '<div class="idline">' + v + m + '</div>';
+}
+/* Il modo di viaggio si può cambiare finché la proposta non è partita: le opzioni si ricalcolano. */
+function modeBlock(r) {
+  const cur = modeOf(r), dis = r.idv !== 'ok';
+  return '<div class="sec"><h3>Come arriva</h3><div class="seg2" role="group" aria-label="Come arriva ' + esc(r.pat.first) + '">' +
+    B('mode-set', MODES.car, cur === 'car' && r.mode ? 'sm primary' : 'sm', 'car', { dis: dis, data: withR(r, { k: 'car' }) }) +
+    B('mode-set', MODES.bus, cur === 'bus' ? 'sm primary' : 'sm', 'bus', { dis: dis, data: withR(r, { k: 'bus' }) }) + '</div>' +
+    '<p class="small">' + (cur === 'bus' ? 'Le giornate stanno tra l’arrivo della corsa e l’ultimo ritorno (corse d’esempio, in «Regole»).' : 'In auto il tempo di viaggio serve per l’ora di partenza e le ore di guida; non decide la giornata.') + '</p></div>';
+}
 /* I comandi della console dicono a quale richiesta si riferiscono (data-r): così il fuoco torna sul comando giusto dopo ogni ridisegno. */
 const withR = function (r, o) { return Object.assign({ r: r.id }, o || {}); };
 
@@ -1926,7 +2238,7 @@ function optionsBlock(r, list) {
     h += optBody(p, scale);
     if (!p.compliant) h += '<p class="opt-trade">' + esc(p.issues.map(function (x) { return x.msg; }).join(' ')) + '</p>';
     return h + '</label>';
-  }).join('') + '</div>' + legend();
+  }).join('') + '</div>' + legend(modeOf(r) === 'bus');
 }
 function editBlock(r) {
   const p = editPlan(r);
@@ -1941,7 +2253,7 @@ function editBlock(r) {
   });
   h += '</div><div class="opt is-sel"><div class="opt-head"><span class="opt-tag">M</span><strong>' + (p.trips === 1 ? 'Una sola giornata' : p.trips + ' giornate') + ' scelta a mano</strong></div>' + optBody(p, scaleOf([p])) + '</div>';
   if (p.issues.length) h += '<div class="issues">' + p.issues.map(function (x) { return noteBox(x.lvl === 'hard' ? 'crit' : 'wait', 'warn', esc(x.msg) + (x.lvl === 'hard' ? ' Non si può inviare.' : ' Si può inviare comunque: decide l’operatore.')); }).join('') + '</div>';
-  return h + legend();
+  return h + legend(p.bus);
 }
 function logBlock(r) {
   if (!r.log.length) return '';
@@ -2008,7 +2320,8 @@ function remindersBlock(r) {
   let rows = '';
   for (let i = 1; i <= 4; i++) {
     const x = r.rem[i], av = remAvail(i, r);
-    rows += '<div class="rem-row"><div class="l"><b>' + REM[i].when + '</b><small>' + (av ? fLong(remDate(i, r)) : 'la giornata è troppo vicina') + '</small></div><div class="actions">' + remPill(r, i) +
+    const term = i === 1 && av ? termOf(r) : null;
+    rows += '<div class="rem-row"><div class="l"><b>' + remWhen(i) + '</b><small>' + (av ? fLong(remDate(i, r)) + (term ? ' · termine per disdire: ' + fLong(term) : '') : 'la giornata è troppo vicina') + '</small></div><div class="actions">' + remPill(r, i) +
       (x && x.st === 'noreply' && i <= 2 ? B('voice', 'Registra risposta a voce', 'sm', 'phone', { data: { i: i } }) : '') + '</div></div>';
   }
   const call = r === S && S.channel === 'call';
@@ -2016,7 +2329,7 @@ function remindersBlock(r) {
   return '<div class="sec"><h3>Promemoria</h3>' + ch + '<div class="rems">' + rows + '</div></div>';
 }
 function shareBlock(r) {
-  const t = r.share.on ? 'Anna riceve date, orari e cosa portare. ' + (r.share.reply ? 'Può rispondere ai promemoria al posto di Maria. ' : 'Ai promemoria risponde solo Maria. ') + (r.share.live ? 'Il giorno stesso vede a che punto è la giornata.' : 'Il giorno stesso non vede a che punto è la giornata.') : r.pat.first + ' non ha condiviso il programma con nessun familiare.';
+  const t = r.share.on ? 'Anna riceve date, orari e cosa portare' + (r.share.until ? ' fino al ' + fDay(r.share.until) + ', poi la condivisione scade da sola' : '') + '. ' + (r.share.reply ? 'Può rispondere ai promemoria al posto di Maria. ' : 'Ai promemoria risponde solo Maria. ') + (r.share.live ? 'Il giorno stesso vede a che punto è la giornata.' : 'Il giorno stesso non vede a che punto è la giornata.') : r.pat.first + ' non ha condiviso il programma con nessun familiare.';
   return '<div class="sec"><h3>Familiare</h3>' + noteBox(r.share.on ? 'ok' : '', 'users', t) + '</div>';
 }
 function infoBlock(r) {
@@ -2076,39 +2389,47 @@ function phoneBox(r) {
 
 function detRequested(r) {
   const list = r.opts ? r.opts.list : [], p = currentPlan(r), m = r === S;
-  let h = dHead(r, subLine(r) + ' · scritto dal telefono', statusPill(r));
+  let h = dHead(r, subLine(r) + ' · scritto dal telefono', statusPill(r)) + idLine(r);
+  if (r.idv === null) h += noteBox('wait', 'shield', 'Per sicurezza ' + r.pat.first + ' deve confermare che il numero è suo. Finché non lo fa, la proposta non parte.');
+  if (r.idv === 'no') h += noteBox('crit', 'shield', 'Numero non confermato: a questo numero non si scrive più. La segreteria controlla i dati e richiama il numero indicato nella richiesta.');
   if (r.note) h += noteBox('wait', 'info', esc(r.note));
   h += '<div class="sec"><h3>Ricetta ricevuta</h3><div class="rxrow"><div class="rxthumb">' + ic('image') + '<span>Foto della ricetta<br>(segnaposto)</span></div><div class="grow"><div class="svc">' +
     r.pat.codes.map(function (c) { return '<span class="' + CLS[c] + '"><i></i>' + E.NAMES[c] + ' · ' + rules.dur[c] + '′</span>'; }).join('') + '</div>' +
     '<p class="small">Le prestazioni le sceglie l’operatore dal catalogo della struttura: il sistema non legge la ricetta.</p></div></div>' +
     '<label class="check' + (m && ui.scene === 1 && !r.checked ? ' is-hint' : '') + '"><input type="checkbox" id="chkRx" data-act="chk" data-r="' + r.id + '"' + (r.checked ? ' checked' : '') + '><span>Ho controllato la ricetta: le prestazioni sono quelle giuste</span></label></div>';
+  h += modeBlock(r);
   h += '<div class="sec"><h3>' + (r.edit ? 'Modifica a mano' : 'Come organizzare le prestazioni') + '</h3>' + (r.edit ? editBlock(r) : optionsBlock(r, list)) + '</div>';
-  const can = r.checked && p && !p.hard;
-  h += '<div class="actions">' + B('approve', 'Approva e invia a ' + r.pat.first, 'primary', 'send', { dis: !can, hint: m && ui.scene === 1 && r.checked, data: withR(r) }) +
+  const can = r.checked && p && !p.hard && r.idv === 'ok';
+  h += '<div class="actions">' + B('approve', 'Approva e invia a ' + r.pat.first, 'primary', 'send', { dis: !can, hint: m && ui.scene === 1 && r.checked && r.idv === 'ok', data: withR(r) }) +
     (r.edit ? B('edit-end', 'Annulla la modifica', '', 'x', { data: withR(r) }) : B('edit-start', 'Modifica a mano', '', 'pencil', { data: withR(r) })) + '</div>';
   if (!r.checked) h += '<p class="small">Spunta «Ho controllato la ricetta» per poter approvare.</p>';
+  else if (r.idv !== 'ok') h += '<p class="small">La proposta parte quando il numero è verificato.</p>';
   if (r.freed.length) h += freedBlock(r);
   return h + memoBlock(r) + logBlock(r);
 }
 function detProposed(r) {
   const p = r.proposal, m = r === S;
-  let h = dHead(r, subLine(r), statusPill(r));
+  let h = dHead(r, subLine(r), statusPill(r)) + idLine(r);
   if (r.note) h += noteBox('wait', 'info', esc(r.note));
   if (m || !passed(r)) h += noteBox('', 'clock', 'In attesa della risposta di ' + r.pat.first + (m ? ' nel telefono' : '') + '. Può confermare, chiedere un’altra proposta o parlare con un operatore.');
   if (r.calledBack) h += '<div class="actions">' + B('called', 'Segna come richiamata', 'sm primary', 'phone', { data: withR(r) }) + '</div>';
   if (!m) h += replyBox(r);
-  h += '<div class="sec"><h3>Proposta inviata</h3><div class="opt is-sel">' + optBody(p, scaleOf([p])) + '</div>' + legend() + '</div>';
+  h += '<div class="sec"><h3>Proposta inviata</h3><div class="opt is-sel">' + optBody(p, scaleOf([p])) + '</div>' + legend(p.bus) + '</div>';
   if (r.freed.length) h += freedBlock(r);
   return h + memoBlock(r) + logBlock(r);
 }
 function detRun(r) {
   const p = r.plan, m = r === S;
   const gone = !m && r.phase === 'cancelled'; /* annullata per telefono: niente più promemoria da seguire */
-  let h = dHead(r, subLine(r), statusPill(r));
-  if (r.phase === 'cancelled') h += noteBox('wait', 'info', r.pat.first + (m ? ' ha annullato' : ' ha telefonato per annullare') + '. I posti sono tornati liberi: qui sotto si decide a chi offrirli.');
+  let h = dHead(r, subLine(r), statusPill(r)) + idLine(r);
+  if (r.phase === 'cancelled') {
+    const term = r.inTerm === true ? ' nei termini' : r.inTerm === false ? ', dopo il termine per disdire' : '';
+    const why = m && S.reason ? ' Motivo indicato: ' + REASONS[S.reason].toLowerCase() + '.' : m && S.reasonAsk ? ' Il motivo, se lo dà, compare qui.' : '';
+    h += noteBox('wait', 'info', r.pat.first + (m ? ' ha annullato' : ' ha telefonato per annullare') + term + '. I posti sono tornati liberi: qui sotto si decide a chi offrirli.' + why);
+  }
   if (r.phase === 'done') h += noteBox('ok', 'check', 'Giornata svolta' + (r.survey ? '. Risposta al questionario: «' + REPLY[r.survey] + '».' : '.'));
   if (r.freed.length) h += freedBlock(r);
-  h += '<div class="sec"><h3>' + (gone ? 'Giornata annullata' : 'La giornata') + '</h3><div class="opt is-sel">' + optBody(p, scaleOf([p])) + '</div>' + legend() + '</div>';
+  h += '<div class="sec"><h3>' + (gone ? 'Giornata annullata' : 'La giornata') + '</h3><div class="opt is-sel">' + optBody(p, scaleOf([p])) + '</div>' + legend(p.bus) + '</div>';
   if (!m && r.phase === 'confirmed') h += phoneBox(r);
   if (!gone) h += liveBlock(r) + lateBlock(r) + remindersBlock(r) + shareBlock(r) + infoBlock(r);
   return h + memoBlock(r) + logBlock(r);
@@ -2141,10 +2462,16 @@ function tabRules() {
     field('maxPause', 'Pausa massima tra due prestazioni', 'Oltre questa attesa la giornata viene segnalata come fuori regola.', rules.maxPause, 0, 240, 5, 'minuti', 'maxPause') +
     field('maxWait', 'Attesa massima per accorpare', 'Giorni lavorativi in più rispetto alla prima data utile di ogni prestazione.', rules.maxWait, 0, 9, 1, 'giorni', 'maxWait') +
     '<div class="field"><label class="sw" for="r-exams"><input type="checkbox" id="r-exams" data-rule="examsFirst"' + (rules.examsFirst ? ' checked' : '') + '><span><b>Prima gli esami, poi la visita</b><br><small>Ordine in giornata scritto dalla struttura.</small></span></label></div></div></div>';
+  h += '<div class="sec"><h3>Promemoria e disdette</h3><div class="fgrid">' +
+    field('cancelWd', 'Termine per disdire', 'Giorni lavorativi prima della giornata. Con il DL 73/2024, se la struttura vi rientra, almeno 2. Il primo promemoria parte il giorno lavorativo prima del termine; con 0 non c’è termine.', rules.cancelWd, 0, 5, 1, 'giorni lavorativi', 'cancelWd') + '</div></div>';
   h += '<div class="sec"><h3>Il giorno stesso</h3><div class="fgrid">' +
     field('lateMax', 'Ritardo che si può assorbire', 'Se una prestazione parte con più minuti di ritardo, all’arrivo decide l’accettazione. Vale per i ritardi che il paziente comunica dal telefono.', rules.lateMax, 0, 60, 5, 'minuti', 'lateMax') + '</div></div>';
-  h += '<div class="sec"><h3>Tempi di viaggio dalla struttura (esempi)</h3><div class="fgrid">' +
+  h += '<div class="sec"><h3>Tempi di viaggio in auto dalla struttura (esempi)</h3><div class="fgrid">' +
     Object.keys(rules.travel).map(function (c, i) { return field('t' + i, c, 'Un senso, in macchina.', rules.travel[c], 5, 90, 1, 'minuti', 'travel.' + c); }).join('') + '</div></div>';
+  h += '<div class="sec"><h3>Con il bus (corse d’esempio)</h3><p class="small">Per chi viene con il bus le corse sono una regola, come la pausa massima: la giornata comincia dopo l’arrivo della corsa e finisce prima dell’ultimo ritorno. Gli orari li scrive la struttura dalle linee extraurbane; questi sono inventati.</p>' +
+    '<div class="tw"><table class="bus"><thead><tr><th>Comune</th><th>Andata</th><th>Ritorni</th></tr></thead><tbody>' +
+    Object.keys(rules.bus).map(function (c) { const b = rules.bus[c]; return '<tr><th scope="row">' + c + '</th><td class="num">' + b.dep + ' → ' + b.arr + '</td><td class="num">' + b.back.join(' · ') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+    '<div class="fgrid">' + field('walk', 'A piedi dalla fermata', 'Minuti dalla fermata all’ingresso della struttura.', rules.walk, 0, 30, 1, 'minuti', 'walk') + '</div></div>';
   h += '<div class="sec"><h3>Anteprima per Maria</h3><div class="prev" id="rulesPrev"></div></div>';
   h += infoEditor() + '</div>';
   return h;
@@ -2173,6 +2500,88 @@ function updatePrev() {
     return '<div class="pl' + (o.rec === p ? ' rec' : '') + '"><b>' + TAGS[i] + ' · ' + (p.trips === 1 ? 'una giornata' : p.trips + ' giornate') + '</b><span>' + p.days.map(function (d) { return fShort(WD[d.d]); }).join(' + ') + '</span><span>' +
       (o.rec === p ? pill('brand', 'check', 'consigliata') : p.compliant ? '' : pill('wait', 'warn', 'fuori regola')) + '</span></div>';
   }).join('') : noteBox('crit', 'warn', 'Con queste regole non c’è nessuna proposta.');
+}
+
+/* ---- agenda da file (CSV): si legge e si scrive solo nel browser, nulla esce dalla pagina ---- */
+const CSV = (function () {
+  const CODE_OF = { pre: 'PRE', prelievo: 'PRE', ecg: 'ECG', elettrocardiogramma: 'ECG', car: 'CAR', visita: 'CAR', 'visita cardiologica': 'CAR' };
+  function parseDay(t) {
+    let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null;
+  }
+  function parseTime(t) {
+    const m = t.match(/^(\d{1,2})[:.](\d{2})$/);
+    if (!m || +m[1] < 6 || +m[1] > 20 || +m[2] > 59) return null;
+    return pad2(+m[1]) + ':' + m[2];
+  }
+  function dayIndex(d) { for (let i = 1; i <= E.N_DAYS; i++) if (WD[i].getTime() === d.getTime()) return i; return 0; }
+  /* Righe «giorno;prestazione;ora» (o separate da virgola). Si tengono solo i prossimi giorni lavorativi dell'agenda d'esempio. */
+  function parse(text) {
+    const map = {}, errors = [], seen = {};
+    let rows = 0, outside = 0, dup = 0;
+    String(text).replace(/^﻿/, '').split(/\r\n|\n|\r/).forEach(function (raw, i) {
+      const line = raw.trim();
+      if (!line) return;
+      const cells = line.split(line.indexOf(';') >= 0 ? ';' : ',').map(function (c) { return c.trim().replace(/^"|"$/g, ''); });
+      if (i === 0 && /giorno|data/i.test(cells[0])) return;
+      if (cells.length < 3) { errors.push('riga ' + (i + 1) + ': servono giorno, prestazione e ora'); return; }
+      const d = parseDay(cells[0]), code = CODE_OF[cells[1].toLowerCase()], t = parseTime(cells[2]);
+      if (!d || isNaN(d.getTime())) { errors.push('riga ' + (i + 1) + ': giorno «' + cells[0] + '» non valido'); return; }
+      if (!code) { errors.push('riga ' + (i + 1) + ': prestazione «' + cells[1] + '» sconosciuta'); return; }
+      if (!t) { errors.push('riga ' + (i + 1) + ': ora «' + cells[2] + '» non valida'); return; }
+      const di = dayIndex(d);
+      if (!di) { outside++; return; }
+      if (seen[di + code + t]) { dup++; return; }
+      seen[di + code + t] = 1; rows++;
+      map[di] = map[di] || {};
+      (map[di][code] = map[di][code] || []).push(t);
+    });
+    return { map: map, rows: rows, outside: outside, dup: dup, errors: errors };
+  }
+  /* Il modello: l'agenda di adesso, con le date vere dei prossimi giorni lavorativi. */
+  function template() {
+    const ag = E.agenda(), out = ['giorno;prestazione;ora'];
+    for (let d = 1; d <= E.N_DAYS; d++) E.CODES.forEach(function (c) { (ag[d][c] || []).forEach(function (t) { out.push(isoDay(WD[d]) + ';' + c + ';' + t); }); });
+    return out.join('\r\n') + '\r\n';
+  }
+  /* Le giornate confermate, da importare nel gestionale della struttura. Nomi e dati inventati. */
+  function confirmed() {
+    const out = ['giorno;ora;prestazione;durata_minuti;richiesta;comune;viaggio'];
+    reqList().forEach(function (r) {
+      if (r.phase !== 'confirmed' || !r.plan) return;
+      r.plan.items.forEach(function (it) { out.push(isoDay(WD[it.d]) + ';' + E.hm(it.start) + ';' + it.code + ';' + (it.end - it.start) + ';' + r.pat.name + ';' + r.pat.comune + ';' + (r.plan.bus ? 'bus' : 'auto')); });
+    });
+    return out.join('\r\n') + '\r\n';
+  }
+  return { parse: parse, template: template, confirmed: confirmed };
+})();
+/* Un'agenda letta dal file sostituisce quella d'esempio; le richieste ancora da proporre ricalcolano le opzioni. */
+function applyAgenda(res, name) {
+  if (!res.rows) { ui.csv = { ok: false, name: name, errors: res.errors }; return false; }
+  E.setAgenda(res.map);
+  ui.csv = { ok: true, name: name, rows: res.rows, outside: res.outside, dup: res.dup, errors: res.errors };
+  demandCache = null; recomputeOpen();
+  return true;
+}
+function resetAgenda() { E.resetAgenda(); ui.csv = null; demandCache = null; recomputeOpen(); }
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+}
+function csvBlock() {
+  const st = ui.csv, custom = !E.agendaIsDefault();
+  let note = '';
+  if (st && st.ok) note = noteBox('ok', 'check', 'Agenda caricata da «' + esc(st.name) + '»: ' + st.rows + ' posti nei prossimi ' + E.N_DAYS + ' giorni lavorativi.' + (st.outside ? ' Ignorate ' + st.outside + ' righe fuori da quei giorni.' : '') + (st.dup ? ' Ignorate ' + st.dup + ' righe doppie.' : '') + (st.errors.length ? ' Scartate: ' + esc(st.errors.slice(0, 3).join('; ')) + (st.errors.length > 3 ? '…' : '') + '.' : ''));
+  else if (st) note = noteBox('crit', 'warn', 'Nel file «' + esc(st.name) + '» non ci sono posti validi per i prossimi ' + E.N_DAYS + ' giorni lavorativi' + (st.errors.length ? ' (' + esc(st.errors.slice(0, 3).join('; ')) + ')' : '') + '. L’agenda non è cambiata.');
+  return '<div class="sec csv"><h3>Agenda da file</h3><p class="small">Nel pilota l’agenda arriva dal gestionale della struttura come file CSV, una riga per posto libero: giorno;prestazione;ora. Scarica il modello, cambialo e ricaricalo: proposte e suggerimenti si ricalcolano. Il file resta nel tuo browser.</p>' +
+    '<div class="actions">' + B('csv-template', 'Scarica il modello', 'sm', 'download') +
+    '<input type="file" id="agFile" class="sr" accept=".csv,text/csv,text/plain"><label class="btn sm primary" for="agFile">' + ic('upload') + '<span>Carica un’agenda</span></label>' +
+    (custom ? B('csv-reset', 'Torna all’agenda d’esempio', 'sm', 'reset') : '') +
+    B('csv-export', 'Esporta le giornate confermate', 'sm ghost', 'download') + '</div>' + note + '</div>';
 }
 
 /* ---- console: agenda (dove manca un posto) ---- */
@@ -2225,38 +2634,43 @@ function tabAgenda() {
   else if (dm.fit === dm.total) msg = 'Con le regole attuali tutte le ' + dm.total + ' richieste si fanno in una sola giornata' + (waitMax > 0 ? ', ma alcune aspettano fino a ' + waitMax + ' giorni lavorativi in più della prima data utile.' : '.');
   else msg = 'Con le regole attuali ' + dm.fit + ' richieste su ' + dm.total + ' si fanno in una sola giornata; le altre ' + (dm.total - dm.fit) + ' richiedono più viaggi.';
   let h = '<div class="detail"><div class="d-head"><div><h2>Dove manca un posto</h2><p>Il sistema confronta le richieste dell’ultimo mese con l’agenda e con le regole. Non apre posti e non scrive nell’agenda: indica dove mancano, decide la struttura.</p></div></div>';
-  h += noteBox('', 'info', msg);
+  h += noteBox('', 'info', msg) + csvBlock();
   h += '<div class="sec"><h3>Richieste con più prestazioni, ultimi 30 giorni (inventate)</h3><div class="tw"><table><thead><tr><th>Richiesta</th><th>Quante</th><th>Con le regole di oggi</th></tr></thead><tbody>' +
     dm.rows.map(function (r) { return '<tr><th scope="row">' + groupName(r.codes) + '</th><td class="num">' + r.n + '</td><td>' + todayText(r) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
   h += '<div class="sec"><h3>Dove un posto in più farebbe la differenza</h3>' + sugBlock(dm, sel) + '</div>';
   h += '<div class="sec"><h3>Agenda d’esempio: posti liberi per giorno lavorativo</h3>' + agendaTable(sug) +
-    '<p class="small">' + (sug ? 'Il posto suggerito è evidenziato in arancione. ' : '') + 'Orari inventati. Nel pilota arrivano dall’agenda della struttura, da file; il sistema non sa se quel giorno c’è il medico o la sala: apre il posto chi gestisce l’agenda.</p></div>';
+    '<p class="small">' + (sug ? 'Il posto suggerito è evidenziato in arancione. ' : '') + (E.agendaIsDefault() ? 'Orari inventati. Nel pilota arrivano dall’agenda della struttura, da file; ' : 'Agenda caricata da file. ') + 'Il sistema non sa se quel giorno c’è il medico o la sala: apre il posto chi gestisce l’agenda.</p></div>';
   return h + '</div>';
 }
 
 /* ---- console: indicatori ---- */
 function kpiTile(v, k) { return '<div class="kpi"><div class="v">' + v + '</div><div class="k">' + k + '</div></div>'; }
 function tabKpi() {
-  const base = baseline(), p = S.plan, freed = allFreed(), assigned = freed.filter(function (s) { return s.status === 'assigned'; }).length;
-  const dash = '–';
-  let h = '<div class="detail"><div class="d-head"><div><h2>Indicatori</h2><p>I sei indicatori del pilota. Qui i valori nascono dal caso simulato di Maria e dai posti liberati da tutte le richieste; nel pilota si misurano su pazienti reali.</p></div></div>';
+  const base = baseline(S), p = S.plan, freed = allFreed(), assigned = freed.filter(function (s) { return s.status === 'assigned'; }).length;
+  const dash = '–', bus = p && p.bus;
+  const terms = [S].concat(OT).filter(function (r) { return r.inTerm === true || r.inTerm === false; });
+  const inT = terms.filter(function (r) { return r.inTerm; }).length;
+  let h = '<div class="detail"><div class="d-head"><div><h2>Indicatori</h2><p>Gli otto indicatori del pilota. Qui i valori nascono dal caso simulato di Maria e dai posti liberati da tutte le richieste; nel pilota si misurano su pazienti reali.</p></div></div>';
   h += noteBox('wait', 'info', 'Questi numeri non sono risultati. Servono a mostrare che cosa si misurerà. Nel pilota si parte da due settimane di misura iniziale e gli obiettivi si fissano dopo.');
   h += '<div class="kpis">' +
-    kpiTile(p ? p.trips + '<s>invece di ' + base.trips + '</s>' : dash, pl(p ? p.trips : 0, 'viaggio in struttura', 'viaggi in struttura')) +
-    kpiTile(p ? fDur(p.drive) + '<s>invece di ' + fDur(base.drive) + '</s>' : dash, 'guida in tutto') +
-    kpiTile(p ? fDur(p.out) + '<s>invece di ' + fDur(base.out) + '</s>' : dash, 'tempo fuori casa') +
+    kpiTile(p ? p.trips + (base ? '<s>invece di ' + base.trips + '</s>' : '') : dash, pl(p ? p.trips : 0, 'viaggio in struttura', 'viaggi in struttura')) +
+    kpiTile(p ? fDur(p.drive) + (base ? '<s>invece di ' + fDur(base.drive) + '</s>' : '') : dash, bus ? 'in bus in tutto' : 'guida in tutto') +
+    kpiTile(p ? fDur(p.out) + (base ? '<s>invece di ' + fDur(base.out) + '</s>' : '') : dash, 'tempo fuori casa') +
     kpiTile(freed.length ? assigned + ' su ' + freed.length : dash, 'posti liberati e riassegnati') + '</div>';
   const rows = [
-    ['Mancate presentazioni non comunicate', 'Appuntamenti non onorati e senza avviso, sul totale', S.phase === 'cancelled' || S.phase === 'done' ? '0 su 1 (Maria ha avvisato in tempo)' : dash, 'Si parte dalla situazione attuale, nelle prime due settimane'],
+    ['Mancate presentazioni non comunicate', 'Appuntamenti non onorati e senza avviso, sul totale', S.phase === 'cancelled' || S.phase === 'done' ? '0 su 1 (Maria ha avvisato)' : dash, 'Si parte dalla situazione attuale, nelle prime due settimane'],
+    ['Disdette nei termini', 'Disdette arrivate entro il termine (' + (rules.cancelWd > 0 ? rules.cancelWd + ' giorni lavorativi prima' : 'nessun termine impostato') + '), sul totale delle disdette', terms.length ? inT + ' su ' + terms.length : dash, 'La soglia del DL 73/2024, se la struttura vi rientra'],
     ['Pazienti con più prestazioni serviti in un solo giorno', 'Quota dei pazienti con più prestazioni che le fanno in una giornata', p ? (p.trips === 1 ? '1 su 1' : '0 su 1') : dash, 'Da misurare'],
-    ['Giorni di viaggio distinti per paziente in 30 giorni', 'Giorni diversi in cui il paziente va in struttura', p ? p.trips + ' (come oggi: ' + base.trips + ')' : dash, 'Da misurare'],
+    ['Giorni di viaggio distinti per paziente in 30 giorni', 'Giorni diversi in cui il paziente va in struttura', p ? p.trips + (base ? ' (come oggi: ' + base.trips + ')' : '') : dash, 'Da misurare'],
+    ['Posti liberati riassegnati', 'Posti riassegnati sul totale dei liberati, e ore tra disdetta e riassegnazione', freed.length ? assigned + ' su ' + freed.length : dash, 'Gli studi trovati non lo misurano: è un dato nuovo del pilota'],
     ['Minuti di lavoro dell’operatore per prenotazione', 'Tempo medio di una prenotazione, dalla richiesta alla conferma', 'Non simulabile', 'Da misurare con gli operatori: è il rischio da tenere d’occhio'],
     ['Arrivi in ritardo', 'Pazienti che arrivano dopo l’orario previsto, sul totale', S.late ? '1 avviso di ritardo' + (S.rem[3] && S.rem[3].min ? ' (' + lateTag(S.rem[3].min) + ')' : '') : dash, 'Da misurare'],
     ['Soddisfazione', 'Risposte ai questionari che la struttura già raccoglie', S.survey ? '«' + REPLY[S.survey] + '»' : dash, 'Da misurare con i questionari esistenti']
   ];
   h += '<div class="tw"><table><thead><tr><th>Indicatore</th><th>Come si misura</th><th>Caso simulato</th><th>Nel pilota</th></tr></thead><tbody>' +
-    rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
-  return h;
+    rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  if (S.reason) h += '<p class="small">Motivi degli annullamenti, solo organizzativi: ' + REASONS[S.reason].toLowerCase() + ' (1). Nel pilota si contano per tipo, senza testo libero.</p>';
+  return h + '</div>';
 }
 
 /* ---- disegno dell'intera pagina ---- */
@@ -2264,12 +2678,15 @@ function renderTour() {
   const s = SCENES[ui.scene], last = ui.scene === SCENES.length - 1;
   const fin = !!(s.done && s.done());
   const hint = fin ? (last ? 'Fatto: hai visto tutto il percorso. Puoi ricominciare quando vuoi.' : 'Fatto. Passa al passaggio successivo.') : s.hint;
+  /* I sette passaggi come le fermate di una linea: fatte (spunta), quella di adesso (arancione), le prossime. */
   $('#steps').innerHTML = '<ol class="scenes">' + SCENES.map(function (sc, i) {
-    return '<li class="' + (i === ui.scene ? 'is-cur' : i < ui.scene ? 'is-done' : '') + '"><button type="button" data-act="scene" data-i="' + i + '"' + (i === ui.scene ? ' aria-current="step"' : '') + '><span class="n">' + (i < ui.scene ? ic('check') + '<span class="sr">fatto: passaggio </span>' : '') + (i < ui.scene ? '<span aria-hidden="true">' + (i + 1) + '</span>' : (i + 1)) + '</span>' + ic(sc.icon) + '<span class="l">' + sc.title + '</span></button></li>';
+    return '<li class="' + (i === ui.scene ? 'is-cur' : i < ui.scene ? 'is-done' : '') + '"><button type="button" data-act="scene" data-i="' + i + '"' + (i === ui.scene ? ' aria-current="step"' : '') + '><span class="nrow"><span class="n">' + (i < ui.scene ? ic('check') + '<span class="sr">fatto: passaggio ' + (i + 1) + '</span>' : (i + 1)) + '</span></span><span class="l">' + sc.title + '</span></button></li>';
   }).join('') + '</ol>';
-  $('#tour').innerHTML = '<div class="gtxt"><h2><span class="sr">Passaggio ' + (ui.scene + 1) + ' di ' + SCENES.length + ': </span>' + s.title + '</h2><p class="scene-text">' + s.text + '</p></div>' +
-    '<div class="gside"><p class="hint">' + ic(fin ? 'check' : 'hand') + '<span>' + hint + '</span></p>' +
-    '<div class="tour-nav">' + B('prev', 'Indietro', 'ghost', 'arr-l', { dis: ui.scene === 0 }) + B(last ? 'first' : 'next', last ? 'Ricomincia' : 'Avanti', 'primary', last ? 'reset' : 'arr-r', { hint: fin }) + '</div></div>';
+  $('#tour').innerHTML = '<div class="count" aria-hidden="true"><b>' + (ui.scene + 1) + '</b><small>di ' + SCENES.length + '</small></div>' +
+    '<div class="gtxt"><h2><span class="sr">Passaggio ' + (ui.scene + 1) + ' di ' + SCENES.length + ': </span>' + s.title + '</h2><p class="scene-text">' + s.text + '</p></div>' +
+    '<div class="gside"><p class="hint' + (fin ? ' done' : '') + '">' + ic(fin ? 'check' : 'hand') + '<span>' + hint + '</span></p>' +
+    '<div class="tour-nav">' + B('prev', 'Indietro', 'ghost', 'arr-l', { dis: ui.scene === 0 }) + B(last ? 'first' : 'next', last ? 'Ricomincia' : 'Avanti', 'primary', last ? 'reset' : 'arr-r', { hint: fin }) + '</div></div>' +
+    '<div class="prog" aria-hidden="true"><i style="width:' + ((ui.scene + (fin ? 1 : 0.5)) / SCENES.length * 100).toFixed(1) + '%"></i></div>';
   renderDrawer();
   if (liveScene !== ui.scene) { liveScene = ui.scene; $('#sceneLive').textContent = 'Passaggio ' + (ui.scene + 1) + ' di ' + SCENES.length + ': ' + s.title; }
 }
@@ -2300,16 +2717,19 @@ function reveal(sel) { const t = $(sel); if (t) t.scrollIntoView({ block: 'start
 /* Prima pagina: lo stesso caso con una prestazione alla volta e con un solo viaggio (dati e regole del caso simulato). */
 function renderHero() {
   const base = baseline(), o = E.options(PAT.codes, PAT.comune, rules, []), rec = o.rec || o.list[0];
-  const dayText = function (day) { return day.items.map(function (it) { return E.NAMES[it.code] + ' · ' + E.hm(it.start); }).join(' + '); };
-  const tk = base.days.map(function (day) {
-    return '<div class="tk' + (day.items.length === 1 ? ' ' + CLS[day.items[0].code] : '') + '"><b>' + fShort(WD[day.d]) + '</b><span>' + dayText(day) + '</span></div>';
+  if (!base) { $('#heroSheet').innerHTML = ''; return; }
+  /* Prima: un biglietto per ogni viaggio. Dopo: un solo biglietto, con il timbro dei viaggi risparmiati. */
+  const minis = base.days.map(function (day) {
+    return '<div class="mini' + (day.items.length === 1 ? ' ' + CLS[day.items[0].code] : '') + '"><span class="mini-h">' + ic('ticket') + 'Viaggio</span><b>' + fShort(WD[day.d]) + '</b><span>' + day.items.map(function (it) { return E.NAMES[it.code] + ' · ' + E.hm(it.start); }).join(', ') + '</span></div>';
   }).join('');
+  const saved = rec ? base.trips - rec.trips : 0;
   const one = rec ? rec.days.map(function (day) {
-    return '<div class="tk one"><b>' + fLong(WD[day.d]) + ' · arrivo ' + E.hm(day.arrive) + '</b><ul>' + day.items.map(function (it) {
-      return '<li class="' + CLS[it.code] + '"><b>' + E.hm(it.start) + '</b><span>' + E.NAMES[it.code] + '</span></li>';
-    }).join('') + '</ul></div>';
+    return '<div class="bigticket"><div class="tk-top"><span class="tk-brand">' + ic('route') + 'Un solo viaggio</span><span class="tk-n">arrivo ' + E.hm(day.arrive) + '</span></div>' +
+      '<div class="bt-body"><div class="bt-head"><b class="bt-date">' + fLong(WD[day.d]) + '</b>' + (saved > 0 ? '<span class="stamp st-hero">' + saved + ' ' + pl(saved, 'viaggio', 'viaggi') + ' in meno</span>' : '') + '</div><ul>' + day.items.map(function (it) {
+        return '<li class="' + CLS[it.code] + '"><b>' + E.hm(it.start) + '</b><span>' + E.NAMES[it.code] + '</span></li>';
+      }).join('') + '</ul></div></div>';
   }).join('') : '';
-  $('#heroSheet').innerHTML = '<div class="cmp"><h3>Una prestazione alla volta: ' + base.trips + ' ' + pl(base.trips, 'viaggio', 'viaggi') + '</h3><div class="cmp-row" style="--n:' + base.days.length + '">' + tk + '</div></div>' +
+  $('#heroSheet').innerHTML = '<div class="cmp"><h3>Una prestazione alla volta: ' + base.trips + ' ' + pl(base.trips, 'viaggio', 'viaggi') + '</h3><div class="minis" style="--n:' + base.days.length + '">' + minis + '</div></div>' +
     (rec ? '<div class="cmp"><h3>Con un solo viaggio: ' + rec.trips + ' ' + pl(rec.trips, 'giornata', 'giornate') + '</h3>' + one + '</div>' : '') +
     '<p class="small">Caso inventato: le tre ricette di Maria, che vive a ' + PAT.comune + '.</p>';
 }
@@ -2354,10 +2774,11 @@ function renderPhones() {
   $('#phCare').hidden = ui.phone !== 'care';
   /* Fascia di condivisione: attiva con «Revoca»; dopo un «No, grazie» c'è «Condividi con Anna», così il ripensamento promesso nel messaggio ha un pulsante. */
   const canShare = S.phase === 'confirmed' && S.shareAsked && !S.share.on;
-  $('#headPatient').innerHTML = '<div class="avatar" aria-hidden="true">PD</div><div class="who"><b>' + STRUCT + '</b><span>Segreteria · risponde un operatore</span></div>' +
-    (S.share.on ? '<div class="share-badge"><span>' + ic('users') + ' Condiviso con Anna</span><button type="button" data-act="revoke">Revoca</button></div>' :
+  const t = phoneTime(), clock = '<div class="p-status" title="Ora simulata"><b>' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + '</b><span>' + GIORNI[t.getDay()] + ' ' + fDay(t) + '</span></div>';
+  $('#headPatient').innerHTML = clock + '<div class="avatar" aria-hidden="true">PD</div><div class="who"><b>' + STRUCT + '</b><span>Segreteria · risponde un operatore</span></div>' +
+    (S.share.on ? '<div class="share-badge"><span>' + ic('users') + ' Con Anna' + (S.share.until ? ' fino al ' + fDay(S.share.until) : '') + '</span><button type="button" data-act="revoke">Revoca</button></div>' :
       canShare ? '<div class="share-badge"><span>' + ic('users') + ' Non condiviso</span><button type="button" class="go" data-act="share-open">Condividi con Anna</button></div>' : '');
-  $('#headCare').innerHTML = '<div class="avatar alt" aria-hidden="true">A</div><div class="who"><b>' + STRUCT + '</b><span>Messaggi per Anna, figlia di Maria</span></div>';
+  $('#headCare').innerHTML = clock + '<div class="avatar alt" aria-hidden="true">A</div><div class="who"><b>' + STRUCT + '</b><span>Messaggi per Anna, figlia di Maria</span></div>';
   $('#trayPatient').innerHTML = trayPatient();
   $('#trayCare').innerHTML = trayCare();
   const sh = $('#sheet');
@@ -2366,12 +2787,24 @@ function renderPhones() {
   $('#timebar').innerHTML = timebar();
   syncChat($('#chatPatient'), S.chat);
   syncChat($('#chatCare'), S.care);
+  stampTickets('#chatPatient'); stampTickets('#chatCare');
   scrollChat($('#chatPatient'));
   scrollChat($('#chatCare'));
 }
+/* L'orologio del telefono: l'ora simulata. In struttura segue gli orari previsti delle tappe segnate dalla segreteria. */
+function phoneTime() {
+  let t = nowAt();
+  if (S.plan && S.phase === 'confirmed' && S.t === 3 && S.day.arrived) {
+    const it = S.plan.days[0].items, d = S.day, k = d.done.length;
+    const m = d.end || k === it.length ? liveStart(it.length - 1) + (it[it.length - 1].end - it[it.length - 1].start) : k ? liveStart(k - 1) + (it[k - 1].end - it[k - 1].start) : liveStart(0) - rules.lead;
+    t = atTime(firstDate(), m);
+  }
+  return t;
+}
+function phoneClock() { const t = phoneTime(); return GS[t.getDay()] + ' ' + t.getDate() + '/' + (t.getMonth() + 1) + ' · ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()); }
 function renderConsole() {
   const n = needCount();
-  $('#console').innerHTML = '<div class="c-top"><div class="c-brand"><span>' + STRUCT + '</span><small>Console della segreteria</small></div>' +
+  $('#console').innerHTML = '<div class="c-top"><div class="c-brand"><span>' + STRUCT + '</span><small>Console della segreteria</small><span class="c-clock" title="Ora simulata">' + ic('clock') + ' ' + phoneClock() + '</span></div>' +
     '<div class="tabs" role="tablist" aria-label="Sezioni della console">' + ctab('req', 'inbox', 'Richieste', n) + ctab('rules', 'sliders', 'Regole') + ctab('agenda', 'cal', 'Agenda') + ctab('kpi', 'chart', 'Indicatori') + '</div></div>' +
     '<div class="c-body">' + (ui.tab === 'rules' ? tabRules() : ui.tab === 'agenda' ? tabAgenda() : ui.tab === 'kpi' ? tabKpi() : tabReq()) + '</div>';
   if (ui.tab === 'rules') updatePrev();
@@ -2449,7 +2882,11 @@ document.addEventListener('click', function (e) {
     case 'phone': setPhone(d.v); renderAll(); break;
     case 'tab': ui.tab = d.t; renderAll(); break;
     case 'open-req': ui.req = d.r; renderAll(); break;
-    case 'send': run(ACT.send); handoff('console', 'Nuova richiesta in console'); break;
+    case 'send': run(ACT.send); break;
+    case 'idv': run(function () { ACT.idv(d.k); }); if (S.idv === 'no') handoff('console', 'Numero non confermato: guarda la console'); break;
+    case 'mode': run(function () { ACT.mode(d.k); }); handoff('console', 'Nuova richiesta in console'); break;
+    case 'mode-set': run(function () { ACT.modeSet(d.k, reqOf(d.r)); }); break;
+    case 'reason': run(function () { ACT.reason(d.k, d.who); }); break;
     case 'approve': { const r = reqOf(d.r); run(function () { ACT.approve(r); }); if (r === S) handoff('patient', 'Proposta inviata a Maria'); break; }
     case 'edit-start': run(function () { ACT.editStart(reqOf(d.r)); }); break;
     case 'edit-end': run(function () { ACT.editEnd(reqOf(d.r)); }); break;
@@ -2480,11 +2917,22 @@ document.addEventListener('click', function (e) {
     case 'offer': run(function () { ACT.offer(d.id); }); break;
     case 'offer-reply': run(function () { ACT.offerReply(d.id, d.v === '1'); }); break;
     case 'leave': run(function () { ACT.leave(d.id); }); break;
+    case 'csv-template': download('agenda-modello.csv', CSV.template()); toast('Modello scaricato: cambialo e ricaricalo'); break;
+    case 'csv-export': download('giornate-confermate.csv', CSV.confirmed()); toast('Giornate confermate esportate'); break;
+    case 'csv-reset': resetAgenda(); renderAll(); toast('Agenda d’esempio ripristinata'); break;
     case 'rules-reset': rules = newRules(); INFO = defaultInfo(); recomputeOpen(); renderAll(); refreshInfo(); toast('Regole e testi ripristinati'); break;
   }
 });
 document.addEventListener('change', function (e) {
   const t = e.target, a = t.dataset && t.dataset.act;
+  if (t.id === 'agFile' && t.files && t.files[0]) {
+    const f = t.files[0];
+    if (f.size > 200000) { ui.csv = { ok: false, name: f.name, errors: ['file troppo grande (oltre 200 KB)'] }; renderAll(); return; }
+    const rd = new FileReader();
+    rd.onload = function () { const ok = applyAgenda(CSV.parse(rd.result), f.name); renderAll(); toast(ok ? 'Agenda caricata: proposte ricalcolate' : 'Nessun posto valido nel file'); };
+    rd.readAsText(f);
+    return;
+  }
   if (a === 'sel') run(function () { ACT.sel(t.value, reqOf(t.dataset.r)); });
   else if (a === 'sug') { ui.sug = +t.value; ui.sugPicked = true; renderAll(); }
   else if (a === 'chk') run(function () { ACT.chk(t.checked, reqOf(t.dataset.r)); });

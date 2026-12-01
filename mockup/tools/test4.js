@@ -12,6 +12,9 @@
   T.goTo(0, true);
   ok('scena 1: tasto «Invia la foto»', !!q('#trayPatient [data-act="send"]'));
   click('#trayPatient [data-act="send"]');
+  ok('dopo la foto: domanda sul numero', !!q('#trayPatient [data-act="idv"][data-k="yes"]'));
+  click('#trayPatient [data-act="idv"][data-k="yes"]'); ok('numero verificato', T.S.idv === 'ok');
+  click('#trayPatient [data-act="mode"][data-k="car"]'); ok('viene in auto', T.S.mode === 'car');
   ok('richiesta in console', T.S.phase === 'requested' && T.S.opts && T.S.opts.list.length >= 1, T.S.phase);
   T.ui.view = 'console'; T.ui.req = 'maria'; T.renderAll();
   ok('elenco: Maria, Franco, Elena', qa('#console .inbox .row').length === 3, qa('#console .inbox .row').length);
@@ -61,9 +64,9 @@
   ok('regole: campo pausa massima', !!inp);
   T.ui.tab = 'agenda'; T.renderAll(); ok('agenda: titolo', txt(q('#console')).includes('Dove manca un posto'));
   T.ui.tab = 'kpi'; T.renderAll();
-  ok('indicatori: sei righe + 4 riquadri', qa('#console .kpi').length === 4 && qa('#console tbody tr').length === 6, qa('#console tbody tr').length);
+  ok('indicatori: otto righe + 4 riquadri', qa('#console .kpi').length === 4 && qa('#console tbody tr').length === 8, qa('#console tbody tr').length);
   ok('indicatori: «Arrivi in ritardo» e «Soddisfazione»', txt(q('#console')).includes('Arrivi in ritardo') && txt(q('#console')).includes('Soddisfazione'));
-  ok('indicatori: «I sei indicatori»', txt(q('#console')).includes('I sei indicatori'));
+  ok('indicatori: «Gli otto indicatori»', txt(q('#console')).includes('Gli otto indicatori'));
 
   // 4. tutte le scene, dalla prima all'ultima, tornando indietro
   for (let i = 0; i < 7; i++) { T.goTo(i, true); }
