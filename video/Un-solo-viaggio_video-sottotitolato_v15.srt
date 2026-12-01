@@ -1,0 +1,72 @@
+1
+00:00:00,303 --> 00:00:10,009
+Presentiamo «Un solo viaggio», un servizio per ridurre i viaggi di chi vive lontano da Melfi.
+
+2
+00:00:10,009 --> 00:00:19,007
+Maria vive a Rionero in Vulture. Il medico le ha prescritto un prelievo, un elettrocardiogramma e una visita cardiologica.
+
+3
+00:00:19,007 --> 00:00:24,004
+Se ogni prestazione cade in un giorno diverso, Maria fa tre viaggi.
+
+4
+00:00:24,004 --> 00:00:30,011
+Maria è un caso inventato, ma il problema è reale per chi vive nell’entroterra.
+
+5
+00:00:30,011 --> 00:00:40,016
+Nel 2023 il 79,5% dei lucani viveva in aree interne, lontane dai servizi essenziali: lo dice l’ISTAT.
+
+6
+00:00:40,016 --> 00:00:49,013
+Polimedica dichiara oltre quarantamila persone l’anno, da tutta la regione e dalle province vicine.
+
+7
+00:00:49,013 --> 00:00:55,009
+E chi arriva in ritardo passa per ultimo.
+
+8
+00:00:55,009 --> 00:01:03,006
+Un solo viaggio mette insieme le prestazioni già prescritte in una sola giornata. Non decide che cosa serve: lo decide il medico. Organizza solo quando farle.
+
+9
+00:01:03,006 --> 00:01:10,503
+L’operatore approva la proposta e Maria risponde con un tocco, su WhatsApp o a voce.
+
+10
+00:01:10,503 --> 00:01:18,004
+Poi arrivano i promemoria: confermo, sposto o annullo, anche con una telefonata a tasti.
+
+11
+00:01:18,004 --> 00:01:24,465
+Se la mattina stessa tarda, lo dice e il telefono le mostra che cosa slitta.
+
+12
+00:01:24,465 --> 00:01:30,004
+Sua figlia Anna può ricevere gli stessi messaggi e seguire la giornata in diretta, ma solo se Maria è d’accordo.
+
+13
+00:01:30,004 --> 00:01:35,011
+Sul sito di Polimedica potrebbe esserci una sezione dedicata, «Un solo viaggio», che spiega il servizio e porta alla richiesta: WhatsApp, centralino o richiamata.
+
+14
+00:01:35,011 --> 00:01:50,016
+Non fa diagnosi, non dà consigli clinici, non tratta referti. Nel mockup tutti i dati sono inventati.
+
+15
+00:01:50,016 --> 00:01:56,009
+Il passo successivo è un pilota di novanta giorni con Polimedica.
+
+16
+00:01:56,009 --> 00:02:09,004
+Si misurano, tra le altre cose, le mancate presentazioni non comunicate, i giorni di viaggio per paziente, i minuti di lavoro dell’operatore e come è andata la giornata.
+
+17
+00:02:09,004 --> 00:02:15,011
+Gli obiettivi numerici si fissano dopo la prima misura, non prima.
+
+18
+00:02:15,011 --> 00:02:30,018
+Chiediamo un primo passo piccolo: un incontro con un referente di Polimedica per scegliere un solo percorso di cura da provare. Grazie.
+
