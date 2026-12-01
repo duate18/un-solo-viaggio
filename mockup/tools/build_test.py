@@ -11,7 +11,9 @@ hook = (
     "window.__t = { get S() { return S; }, get OT() { return OT; }, get ui() { return ui; }, "
     "ACT: ACT, E: E, goTo: goTo, get rules() { return rules; }, WD: WD, fLong: fLong, "
     "SCENES: SCENES, renderAll: renderAll, replyKeys: replyKeys, callMode: callMode, "
-    "liveStart: liveStart };\nui.menu = false;\nrenderHero();"
+    "liveStart: liveStart, remDate: remDate, remAvail: remAvail, termOf: termOf, wdBefore: wdBefore, "
+    "isWork: isWork, busOf: busOf, REASONS: REASONS, MODES: MODES, phoneClock: phoneClock, "
+    "csv: typeof CSV !== 'undefined' ? CSV : null };\nui.menu = false;\nrenderHero();"
 )
 assert d.count("ui.menu = false;\nrenderHero();") == 1
 d = d.replace("ui.menu = false;\nrenderHero();", hook)

@@ -21,8 +21,9 @@
   ok('conferma contiene «Che cosa succede adesso»', conf && conf.includes('Che cosa succede adesso'), conf);
   const first = T.WD[p0.d];
   const addD = (d, n) => { const x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; };
-  ok('conferma contiene la data del promemoria 3 giorni prima', conf && conf.includes(T.fLong(addD(first, -3))), conf);
+  ok('conferma contiene la data del primo promemoria (prima del termine)', !T.remAvail(1) || (conf && conf.includes(T.fLong(T.remDate(1)))), conf);
   ok('conferma contiene la data del promemoria il giorno prima', conf && conf.includes(T.fLong(addD(first, -1))), conf);
+  ok('conferma contiene il termine per disdire', conf && conf.includes('entro ' + T.fLong(T.termOf())), conf);
   ok('conferma dice «la mattina stessa»', conf && conf.includes('la mattina stessa'));
 
   // ---------- RITOCCO 2: domanda prima di annullare ----------

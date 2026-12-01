@@ -6,3 +6,5 @@ node_modules/
 mockup/tools/out_test.html
 # schermate di prova
 mockup/tools/shots*/
+# pagina temporanea di make_pdf.mjs (si cancella da sola)
+mockup/tools/out_pdf.html
