@@ -1,7 +1,15 @@
 # Polimedica Digital Health Challenge: stato della candidatura
 
-Aggiornato il 29 dicembre 2026 (mockup versione 16: vedi la sezione qui sotto). Il resto del documento è fermo al 14 novembre 2026, ore 12 (mockup versione 14). Progetto: «Un solo viaggio», candidatura in squadra di due persone (il secondo partecipante e il referente unico sono ancora da indicare). In questo documento «il partecipante» è chi lavora con Claude; l'altro è «il secondo partecipante».
+Aggiornato il 29 dicembre 2026 (sezioni «Consegna» e «Versione 16» qui sotto). Il resto del documento è fermo al 14 novembre 2026, ore 12 (mockup versione 14). Progetto: «Un solo viaggio», candidatura in squadra di due persone (il secondo partecipante e il referente unico sono ancora da indicare). In questo documento «il partecipante» è chi lavora con Claude; l'altro è «il secondo partecipante».
 
+## Consegna (29 dicembre 2026, primo pomeriggio)
+
+- La **pull request n. 2 è unita** su `main` (merge commit 5b352c5). Il file del mockup non è cambiato dopo l'unione.
+- **Scheda:** nel documento ci sono 17 suggerimenti nuovi, scritti da Claude (elenco in `docs/Consegna-finale.md`, punto 2), che si aggiungono ai 18 di novembre: **35 aperti, nessuno accettato o respinto**. Sono la parte della lista «Da fare» di novembre che riguardava l'allineamento alle versioni 15 e 16.
+- **File da consegnare**, controllati il 29 dicembre: zip del mockup (mockup, licenza del carattere, leggimi), PDF illustrato (20 pagine), video (2′31″, 1920 × 1080) con i sottotitoli `.srt`. La Scheda in PDF si esporta solo a suggerimenti chiusi e con i dati dei due partecipanti.
+- **Guida:** `docs/Guida-alla-consegna.md` (piano per il 29 e il 30, passi per la Scheda e l'iscrizione, tre bozze di email, controlli prima dell'invio).
+- **Punti aperti:** dove va fatta l'iscrizione (la pagina della Challenge non indica nessuna piattaforma o modulo); come si compila l'Allegato B per una squadra; se la struttura rientra nel DL 73/2024; la frase sul bus nel pitch e nel video (facoltativa).
+- Nulla è stato inviato a Polimedica e la candidatura non è stata presentata.
 
 ## Versione 16 (29 dicembre 2026)
 
@@ -170,7 +178,7 @@ Versione 12 (11 novembre; la 13 cambia solo il testo del piè di pagina):
 ## Tempo di viaggio: come descriverlo
 Nel sistema il tempo di viaggio serve per l'orario di partenza consigliato, per le ore di guida e di assenza da casa mostrate per ogni proposta e per capire se un posto liberato è raggiungibile in tempo. Non decide quale giornata si propone (la scelta dipende da agenda e regole, con l'obiettivo di meno viaggi). Nella scheda e nel mockup è descritto così; tenerlo allo stesso modo nel pitch.
 
-## Da fare a cura dei partecipanti
+## Da fare a cura dei partecipanti (elenco del 14 novembre, in parte superato: vedi «Consegna» in cima e `docs/Guida-alla-consegna.md`)
 1. Accettare o respingere i diciotto suggerimenti nella scheda (carte nel documento: sei del 12 novembre, dodici del 14) e decidere la formula su che cosa fanno dopo il premio.
 2. Compilare nella scheda nome, email, telefono e corso ed ente del secondo partecipante, indicare il referente, mettere le due firme nella sezione 11 e sistemare la riga con il link al mockup (sezione 10): il link online è privato finché non lo si condivide dal menu Condividi della pagina; in alternativa togliere la riga e allegare solo il file.
 3. Rileggere tutta la scheda: la sezione 12 dice che i partecipanti l'hanno rivista e ne rispondono, e le dichiarazioni false o fuorvianti sono causa di esclusione.

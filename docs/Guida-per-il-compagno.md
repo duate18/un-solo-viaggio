@@ -2,6 +2,8 @@
 
 Scritta il 29 dicembre 2026 dal secondo partecipante, con Claude. Serve a finire la candidatura in poche ore. **Scadenza: 31 dicembre 2026, ore 24.00. Puntiamo a inviare il 30.**
 
+> **Aggiornamento del 29 dicembre, primo pomeriggio:** la pull request n. 2 è stata unita e i testi del passo 2 sono già nella scheda come suggerimenti (17 nuovi: in tutto 35 aperti). **Per consegnare vale `docs/Guida-alla-consegna.md`**: i passi 1, 2 e 4 qui sotto sono superati. Restano utili il passo 3 (iscrizione), il passo 5 (proposte facoltative) e le regole per Claude.
+
 Come si usa: segui i passi in ordine e incolla in Claude i testi nei riquadri, uno alla volta. I passi 1-4 servono per consegnare. Il passo 5 è facoltativo.
 
 ## In breve
