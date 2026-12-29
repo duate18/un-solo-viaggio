@@ -10,15 +10,17 @@ Questo repository è **privato** e non è affiliato a Polimedica: è il material
 
 | Percorso | Contenuto |
 |---|---|
-| `mockup/Un-solo-viaggio_mockup.html` | Il mockup navigabile (versione 15), un solo file HTML da aprire in qualunque browser, senza connessione. |
+| `mockup/Un-solo-viaggio_mockup.html` | Il mockup navigabile (versione 16), un solo file HTML da aprire in qualunque browser, senza connessione. |
 | `mockup/src/dev.html` | Lo stesso mockup senza il carattere incorporato, leggibile e modificabile. |
 | `mockup/tools/` | Script per ricostruire il file, prove automatiche, generazione del PDF illustrato e del video (vedi sotto). |
 | `mockup/FONT-LICENSE.txt` | Avviso di copyright e licenza SIL OFL 1.1 del carattere incorporato. |
-| `pdf/Un-solo-viaggio_percorso-illustrato_v15.pdf` | PDF illustrato di 20 pagine con le schermate della versione 15, generato dal mockup con `make_pdf.mjs`. |
-| `video/Un-solo-viaggio_video-sottotitolato_v15.mp4` | Video di 2′31″ (1920 × 1080) registrato dal mockup, con i sottotitoli del pitch; accanto il file `.srt`. Niente musica, niente nomi. |
+| `pdf/Un-solo-viaggio_percorso-illustrato_v16.pdf` | PDF illustrato di 20 pagine con le schermate della versione 16, generato dal mockup con `make_pdf.mjs`. |
+| `video/Un-solo-viaggio_video-sottotitolato_v16.mp4` | Video di 2′31″ (1920 × 1080) registrato dal mockup, con i sottotitoli del pitch; accanto il file `.srt`. Niente musica, niente nomi. |
 | `docs/Scheda-progetto_snapshot-2026-11-14.pdf` | La scheda progetto (Allegato A), copia del 14 novembre 2026. L'originale è un documento su claude.ai e continua a cambiare. |
 | `docs/Pitch.md` | Testo del pitch di 2 minuti e mezzo (è anche il testo dei sottotitoli del video). |
 | `docs/Ricerca-servizi-simili.md` | Ricerca su servizi simili nel mondo, con le fonti. |
+| `docs/Guida-per-il-compagno.md` | Per il primo partecipante: che cosa resta da fare, passo per passo, con i testi da incollare in Claude. |
+| `docs/Consegna-finale.md` | **Da leggere per primo:** lista di controllo per la consegna e testi da incollare nella scheda. |
 | `docs/Stato-candidatura.md` | Stato del lavoro, regole del bando, decisioni prese, cose da fare. |
 | `CLAUDE.md` | Contesto del progetto per Claude (e per chi lo legge per la prima volta). |
 
@@ -49,15 +51,15 @@ node run.mjs out_test.html test9.js 390 844 1      # contrasti e sovrapposizioni
 FAKEDATE=2027-01-04 node run.mjs out_test.html test8.js 1440 900   # prova con un'altra data di apertura
 ```
 
-`run.mjs` apre Chrome senza interfaccia, carica la pagina ed esegue lo script di prova. Gli script test1…test9 vanno lanciati uno per uno (test3 solo con `MOCKVOICE=1`, test2 solo senza; test5 e test9 a più larghezze). Le variabili `FAKEDATE` (AAAA-MM-GG) e `MOCKVOICE=1` simulano un'altra data di apertura e la presenza di una voce italiana locale.
+`run.mjs` apre Chrome senza interfaccia, carica la pagina ed esegue lo script di prova. Per lanciare tutto insieme, in circa mezzo minuto: `bash mockup/tools/test_all.sh`. test10 percorre la prova guidata toccando solo i pulsanti arancioni. Le variabili `FAKEDATE` (AAAA-MM-GG) e `MOCKVOICE=1` simulano un'altra data di apertura e la presenza di una voce italiana locale.
 
 ## Rifare il PDF illustrato e il video
 
 Dopo ogni modifica al mockup si possono rigenerare dalla cartella `mockup/tools`, dopo `build_test.py`:
 
 ```
-node make_pdf.mjs out_test.html ../../pdf/Un-solo-viaggio_percorso-illustrato_v15.pdf
-node make_video.mjs out_test.html ../../video/Un-solo-viaggio_video-sottotitolato_v15.mp4
+node make_pdf.mjs out_test.html ../../pdf/Un-solo-viaggio_percorso-illustrato_v16.pdf
+node make_video.mjs out_test.html ../../video/Un-solo-viaggio_video-sottotitolato_v16.mp4
 ```
 
 Il PDF si fa in meno di un minuto; il video si registra in tempo reale (2 minuti e mezzo) e poi `ffmpeg` lo codifica: serve `ffmpeg` installato. Entrambi usano solo Chrome e Node (`cdp.mjs`), senza librerie. Le date nelle schermate dipendono dal giorno in cui si generano; con `FAKEDATE` si fissa la data. Per aggiungere la vostra voce al video basta registrarla sopra leggendo `docs/Pitch.md`: i tempi dei sottotitoli sono nel file `.srt`.

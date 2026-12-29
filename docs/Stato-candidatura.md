@@ -1,7 +1,11 @@
 # Polimedica Digital Health Challenge: stato della candidatura
 
-Aggiornato il 1° dicembre 2026 (mockup versione 15, su un branch con pull request: vedi la sezione «Versione 15» qui sotto). Il resto del documento è fermo al 14 novembre 2026, ore 12 (mockup versione 14). Progetto: «Un solo viaggio», candidatura in squadra di due persone (il secondo partecipante e il referente unico sono ancora da indicare). In questo documento «il partecipante» è chi lavora con Claude; l'altro è «il secondo partecipante».
+Aggiornato il 29 dicembre 2026 (mockup versione 16: vedi la sezione qui sotto). Il resto del documento è fermo al 14 novembre 2026, ore 12 (mockup versione 14). Progetto: «Un solo viaggio», candidatura in squadra di due persone (il secondo partecipante e il referente unico sono ancora da indicare). In questo documento «il partecipante» è chi lavora con Claude; l'altro è «il secondo partecipante».
 
+
+## Versione 16 (29 dicembre 2026)
+
+Il secondo partecipante ha chiesto una pagina più semplice, organizzata e utile, e di aggiungere idee. Che cosa è cambiato è nel CLAUDE.md, sezione «Versione 16». In sintesi: calcolatore dei viaggi nella prima schermata, prova guidata con uno schermo e una sola istruzione alla volta, domande frequenti, biglietto nel calendario e su carta. PDF e video sono rifatti (v16). **Per consegnare seguite `docs/Consegna-finale.md`**, che sostituisce l'elenco «Da allineare nella scheda» della versione 15.
 
 ## Versione 15 (1° dicembre 2026)
 
@@ -18,8 +22,8 @@ Lavoro fatto con Claude Code dal secondo partecipante, che ha dato «carta bianc
 - **Redesign grafico**, negli stessi vincoli (blu e arancione, niente ombre, angoli a 3 px, contrasti WCAG): prima schermata con i biglietti (tre biglietti di viaggio contro uno, con il timbro «2 viaggi in meno»); i sette passaggi come fermate di una linea; guida con il numero del passaggio, il «che cosa fare adesso» su fondo bianco e una barra di avanzamento; la giornata proposta è un biglietto (partenza e arrivo in grande, poi le tappe) che si timbra «Confermato», «Annullato», «Spostato» o «Sostituito»; «Cosa portare» come tre voci con icona; telefono con l'ora simulata in alto; console con le iniziali nell'elenco, numero verificato e viaggio sotto il nome, ora simulata.
 
 **Materiali**
-- `pdf/Un-solo-viaggio_percorso-illustrato_v15.pdf`: 20 pagine (copertina e 19 schermate commentate), circa 7 MB contro gli 11,8 della v12, stessa impaginazione; copertina con la nota corta. Si rigenera con `mockup/tools/make_pdf.mjs`. La v12 è stata tolta dal repository (resta nella storia).
-- `video/Un-solo-viaggio_video-sottotitolato_v15.mp4`: 2′31″, 1920 × 1080, circa 14 MB, registrato dal mockup con un cursore, copertine per i numeri del problema e la richiesta finale, sottotitoli presi da `docs/Pitch.md` (senza la riga dei nomi) e file `.srt` con i tempi. Nel video Maria sceglie il bus. Si rigenera con `mockup/tools/make_video.mjs` (serve ffmpeg). Per la posta conviene un link (Drive o simili) più che l'allegato.
+- (sostituito dalla v16, resta nella storia) `pdf/Un-solo-viaggio_percorso-illustrato_v15.pdf`: 20 pagine (copertina e 19 schermate commentate), circa 7 MB contro gli 11,8 della v12, stessa impaginazione; copertina con la nota corta. Si rigenera con `mockup/tools/make_pdf.mjs`. La v12 è stata tolta dal repository (resta nella storia).
+- (sostituito dalla v16, resta nella storia) `video/Un-solo-viaggio_video-sottotitolato_v15.mp4`: 2′31″, 1920 × 1080, circa 14 MB, registrato dal mockup con un cursore, copertine per i numeri del problema e la richiesta finale, sottotitoli presi da `docs/Pitch.md` (senza la riga dei nomi) e file `.srt` con i tempi. Nel video Maria sceglie il bus. Si rigenera con `mockup/tools/make_video.mjs` (serve ffmpeg). Per la posta conviene un link (Drive o simili) più che l'allegato.
 
 **Prove fatte**
 - Build ricostruito; test1…test7 aggiornati dove il comportamento è cambiato apposta (data del primo promemoria, verifica del numero, otto indicatori), nuovi test8 (57 controlli sulle novità) e test9 (contrasti e sovrapposizioni su tutta la pagina, 37 controlli). Tutto senza errori a 1440, 820, 600 e 390 px; test1, test6, test7 e test8 anche su 13 date di apertura (dicembre 2026 con l'Immacolata e Natale, Capodanno, Epifania, Pasqua 2027, 25 aprile, 1° maggio, Ferragosto, anno bisestile 2028, Ognissanti): 52 esecuzioni, nessun errore.
