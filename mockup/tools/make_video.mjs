@@ -1,6 +1,6 @@
 // Video di circa 2 minuti e mezzo con i sottotitoli del pitch, registrato dal mockup vero (Chrome senza interfaccia + ffmpeg).
 // Uso (dalla cartella mockup/tools, dopo python3 build_test.py):
-//   node make_video.mjs out_test.html ../../video/Un-solo-viaggio_video-sottotitolato_v15.mp4
+//   node make_video.mjs out_test.html ../../video/Un-solo-viaggio_video-sottotitolato_v16.mp4
 // Scrive anche il file .srt con i sottotitoli accanto al video. Servono ffmpeg e Node 22+.
 // FRAMES_DIR = cartella per i fotogrammi temporanei (di default nella cartella temporanea del sistema). FAKEDATE come nelle prove.
 // I testi dei sottotitoli sono quelli di docs/Pitch.md, senza la riga con i nomi (i nomi li dite voi a voce, se volete).
@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { openChrome, sleep } from './cdp.mjs';
 
-const [html = 'out_test.html', outMp4 = '../../video/Un-solo-viaggio_video-sottotitolato_v15.mp4'] = process.argv.slice(2);
+const [html = 'out_test.html', outMp4 = '../../video/Un-solo-viaggio_video-sottotitolato_v16.mp4'] = process.argv.slice(2);
 const W = 1600, H = 900, DSF = 1.2; /* fotogrammi 1920 x 1080 */
 const framesDir = process.env.FRAMES_DIR || join(tmpdir(), 'usv-frames-' + process.pid);
 rmSync(framesDir, { recursive: true, force: true }); mkdirSync(framesDir, { recursive: true });
@@ -32,7 +32,7 @@ const OVERLAY_CSS = `
 #vcur::after{content:"";position:absolute;left:-14px;top:-14px;width:40px;height:40px;border-radius:50%;border:4px solid #FF6C31;opacity:0}
 #vcur.tap::after{animation:vtap .45s ease-out}
 @keyframes vtap{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.3)}}
-.is-hint{animation:none!important}.live-h i{animation:none!important}.toast{display:none!important}
+.is-hint{animation:none!important}.live-h i{animation:none!important}.toast{display:none!important}html{scroll-behavior:auto!important}.demo{min-height:1300px}.stick{position:static!important}
 .screen{height:500px!important}
 `;
 const OVERLAY_JS = `
@@ -51,7 +51,7 @@ const OVERLAY_JS = `
     /* Chrome manda un fotogramma solo quando la pagina cambia: dopo ogni cambio ne forzo qualcuno, così l'ultimo stato arriva sempre nel video. */
     nudge: function () { let n = 0; const dot = document.getElementById('vdot'); (function f() { dot.style.opacity = String(0.01 + (n % 2) * 0.01); if (++n < 6) requestAnimationFrame(f); })(); },
     /* sottotitoli al centro (copertine, prima schermata, piè di pagina) o a destra, sopra la console, per non coprire il telefono */
-    side: function (r) { cap.classList.toggle('r', !!r); },
+    side: function () {}, /* dalla versione 16 i sottotitoli stanno sempre al centro */
     card: function (h) { card.innerHTML = h || ''; card.hidden = !h; this.nudge(); },
     at: function (x, y) { cur.style.left = x + 'px'; cur.style.top = y + 'px'; },
     move: function (s) { const r = this.el(s).getBoundingClientRect(); this.at(r.left + Math.min(r.width / 2, 60), r.top + r.height / 2); },
@@ -95,6 +95,8 @@ await sleep(600);
 await c.send('Page.startScreencast', { format: 'jpeg', quality: 88, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 1 });
 tStart = Date.now();
 await sleep(300);
+/* il pannello a sinistra segue il racconto, senza ricominciare lo stato */
+const scene = (i) => P(`T.ui.scene = ${i}; T.renderAll()`);
 // 0:00 chi siamo
 await cap('Presentiamo «Un solo viaggio», un servizio per ridurre i viaggi di chi vive lontano da Melfi.');
 await until(10);
@@ -122,19 +124,21 @@ await until(55);
 await card('');
 await cap('Un solo viaggio mette insieme le prestazioni già prescritte in una sola giornata. Non decide che cosa serve: lo decide il medico. Organizza solo quando farle.');
 await P(`T.goTo(0, true); __v.side(true)`);
-await scrollTo('#stage', 1100, 84);
+await scrollTo('.try', 1100, 84);
 await click('#trayPatient [data-act="send"]', 700);
 await click('#trayPatient [data-act="idv"][data-k="yes"]', 700);
 await click('#trayPatient [data-act="mode"][data-k="bus"]', 600);
 await until(63);
 await cap('L’operatore approva la proposta e Maria risponde con un tocco, su WhatsApp o a voce.');
+await scene(1);
 await click('#chkRx', 400);
 await click('#console [data-act="approve"]', 900);
-await scrollTo('#stage', 700, 84);
+await scrollTo('.try', 700, 84);
+await scene(2);
 await click('#trayPatient [data-act="p-confirm"]', 900);
 await until(70.5);
 await cap('Poi arrivano i promemoria: confermo, sposto o annullo, anche con una telefonata a tasti.');
-await P(`T.ACT.shareYes(true, true); T.ui.consent = false; T.renderAll()`);
+await P(`T.ACT.shareYes(true, true); T.ui.consent = false; T.ui.scene = 3; T.renderAll()`);
 await click('#trayPatient [data-act="channel"]', 500);
 await click('[data-act="time"][data-k="1"]', 1300);
 await click('#trayPatient .key[data-k="confirm"]', 600);
@@ -146,10 +150,11 @@ await click('#trayPatient .key[data-k="l20"]', 1200);
 await click('#trayPatient .key[data-k="come"]', 300);
 await until(84);
 await cap('Sua figlia Anna può ricevere gli stessi messaggi e seguire la giornata in diretta, ma solo se Maria è d’accordo.');
+await click('#viewtabs [data-v="console"]', 300);
 await click('#console [data-act="live-arrive"]', 400);
 await click('#console [data-act="live-done"][data-c="PRE"]', 300);
-await scrollTo('#stage', 600, 84);
-await click('#phoneSwitch [data-act="phone"][data-v="care"]', 300);
+await scrollTo('.try', 600, 84);
+await click('#viewtabs [data-v="care"]', 300);
 await until(90);
 await P('__v.side(false)');
 await card('<div><div class="k">Sul sito della struttura</div><div class="big" style="font-size:88px">«Un solo viaggio»</div><p>una sezione che spiega il servizio e porta alla richiesta: WhatsApp, centralino o richiamata</p></div>');
@@ -164,7 +169,9 @@ await until(110);
 // 1:50 il pilota
 await P('__v.side(true)');
 await cap('Il passo successivo è un pilota di novanta giorni con Polimedica.');
-await scrollTo('#stage', 1300, 84);
+await scrollTo('.try', 1300, 84);
+await click('#viewtabs [data-v="console"]', 300);
+await scene(6);
 await click('#console [data-act="tab"][data-t="kpi"]', 600);
 await until(116);
 await cap('Si misurano, tra le altre cose, le mancate presentazioni non comunicate, i giorni di viaggio per paziente, i minuti di lavoro dell’operatore e come è andata la giornata.');
