@@ -14,32 +14,32 @@ Le email a Polimedica e l'invio della candidatura li fate voi: Claude prepara fi
 
 | File | Dove lo trovate | Peso | A che serve |
 |---|---|---|---|
-| Scheda progetto (Allegato A) in PDF, firmata | Si esporta dal documento su claude.ai a suggerimenti chiusi (sezione 4) | circa 0,5 MB | È il documento obbligatorio della candidatura (art. 5) |
+| Scheda progetto (Allegato A) in PDF, firmata | Si esporta dal documento su claude.ai a suggerimenti chiusi (vedi «La Scheda: come chiuderla») | circa 0,5 MB | È il documento obbligatorio della candidatura (art. 5) |
 | `Un-solo-viaggio_mockup.zip` | In chat; nel repository, cartella `mockup/` | 0,12 MB | Il prototipo: si apre con doppio clic, senza connessione. Lo zip evita il blocco degli HTML di alcune caselle |
 | `Un-solo-viaggio_percorso-illustrato_v16.pdf` | In chat; nel repository, cartella `pdf/` | 5,5 MB, 20 pagine | Le stesse schermate, per chi non apre il mockup |
 | `Un-solo-viaggio_video-sottotitolato_v16.mp4` e `.srt` | In chat; nel repository, cartella `video/` | 11 MB, 2′31″ | Il pitch con i sottotitoli, senza voce |
 | Allegato B, Allegato C, documento d'identità, CV breve, per ciascuno dei due | Solo vostri: non vanno nel repository né in Claude | — | Iscrizione (art. 5) |
 
-Il Regolamento non pone limiti di peso o di durata (letto il 29 dicembre): li pongono le caselle di posta, la vostra e quella di Polimedica, che non conosciamo. Per questo le email sono più d'una e leggere (sezione 6).
+Il Regolamento non pone limiti di peso o di durata (letto il 29 dicembre): li pongono le caselle di posta, la vostra e quella di Polimedica, che non conosciamo. Per questo le email sono più d'una e leggere (vedi «Le email: bozze»).
 
 Non serve consegnare altro: `docs/`, `CLAUDE.md` e il repository sono privati e restano privati.
 
 ## Il piano, in ordine
 
 **Oggi, martedì 29**
-1. Aprite la Scheda e decidete i suggerimenti (sezione 4). Se vi fidate, scrivete a Claude «accetta tutto» (o «accetta tutto tranne …») e li chiude lui.
-2. Il secondo partecipante compila nella Scheda i suoi dati (sezione 2).
+1. Aprite la Scheda e decidete i suggerimenti (vedi «La Scheda: come chiuderla»). Se vi fidate, scrivete a Claude «accetta tutto» (o «accetta tutto tranne …») e li chiude lui.
+2. Il secondo partecipante compila nella Scheda i suoi dati (sezione 2 della Scheda).
 3. Decidete insieme referente unico e divisione del premio.
-4. Ognuno prepara i propri documenti di iscrizione (sezione 5).
-5. Consigliato: mandare oggi la email di chiarimenti (bozza C, sezione 6). Costa due minuti; a fine anno la risposta può non arrivare, ma se arriva evita errori.
+4. Ognuno prepara i propri documenti di iscrizione (vedi «L'iscrizione: che cosa prepara ognuno»).
+5. Consigliato: mandare oggi la email di chiarimenti (bozza C in «Le email: bozze»). Costa due minuti; a fine anno la risposta può non arrivare, ma se arriva evita errori.
 
 **Domani, mercoledì 30**
 1. Mattina: rilettura finale della Scheda, tutti e due. Poi Claude la esporta in PDF.
-2. Firme e scansioni (sezione 4, punto 6).
-3. Controlli (sezione 7) e invio delle email entro le 18.
+2. Firme e scansioni («La Scheda: come chiuderla», punto 6).
+3. Controlli («Prima di premere Invia») e invio delle email entro le 18.
 4. Conservate le email inviate e la conferma di ricezione.
 
-**Giovedì 31:** solo margine, per quello che dovesse andare storto (sezione 8).
+**Giovedì 31:** solo margine, per quello che dovesse andare storto («Dopo l'invio e se qualcosa va storto»).
 
 ## La Scheda: come chiuderla
 
@@ -78,7 +78,7 @@ Sono da copiare e completare: nomi e dati sono tra [parentesi quadre]. Le inviat
 **Quante email.** Tre, tutte a challenge1@polimedica.net:
 - **A, candidatura:** Scheda firmata, zip del mockup e PDF illustrato (circa 6 MB in tutto), con il video come link nel testo.
 - **B, iscrizione:** i documenti dei due partecipanti. Separata perché contiene documenti personali e per non appesantire la A.
-- **C, chiarimenti:** da mandare oggi (sezione 3, punto 5).
+- **C, chiarimenti:** da mandare oggi (vedi «Il piano, in ordine»).
 
 **Il video.** Con Scheda, zip e PDF il totale arriva a circa 17 MB, che una volta codificati per la posta diventano circa 23: troppo vicino ai 25 MB di Gmail, e il server di Polimedica può avere limiti più bassi. Due modi: caricarlo su Drive («chiunque abbia il link») o su YouTube («non in elenco») e mettere il link nella email A, provandolo da una finestra anonima; oppure mandarlo in una email a parte, con solo il video e l'oggetto «… – video pitch». Per sicurezza si possono fare tutti e due.
 

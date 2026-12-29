@@ -21,7 +21,7 @@ Iscrizione e invio li fate voi. Qui non ci sono dati personali e non vanno aggiu
 - [ ] Documento d'identità e CV breve di ogni partecipante.
 - [ ] Dichiarazione di accettazione del Regolamento (è anche il punto 1 dell'Allegato B).
 - [ ] Referente unico e divisione del premio: vanno dichiarati **nella domanda** (art. 4), ma l'Allegato B non ha uno spazio. Scriveteli nella scheda (sezione 2) e nelle email.
-- [ ] Dove inviarla: l'art. 5 parla di una «piattaforma/modulo online indicato da Polimedica», ma la pagina della Challenge non ne indica nessuno (controllato il 29 dicembre). Vedi la guida, sezioni 5 e 6.
+- [ ] Dove inviarla: l'art. 5 parla di una «piattaforma/modulo online indicato da Polimedica», ma la pagina della Challenge non ne indica nessuno (controllato il 29 dicembre). Vedi la guida, parti «L'iscrizione: che cosa prepara ognuno» e «Le email: bozze».
 
 **Dichiarazioni** (art. 5, punti 3 e 4 della candidatura): originalità e nessun dato reale. Stanno già nella sezione 11 della scheda (la seconda è il suggerimento «Originalità»: **va accettato**, o sostituito) e negli Allegati B, punti 3-5. Un foglio a parte non serve; se lo volete lo stesso, firmato da tutti e due:
 > Dichiariamo che il progetto «Un solo viaggio» è originale o comunque legittimamente utilizzabile e non viola diritti di terzi, e che non utilizza dati sanitari reali né dati personali non autorizzati. I componenti di terzi e gli strumenti di intelligenza artificiale usati sono indicati nella sezione 12 della scheda.
