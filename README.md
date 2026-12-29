@@ -19,6 +19,7 @@ Questo repository è **privato** e non è affiliato a Polimedica: è il material
 | `docs/Scheda-progetto_snapshot-2026-11-14.pdf` | La scheda progetto (Allegato A), copia del 14 novembre 2026. L'originale è un documento su claude.ai e continua a cambiare. |
 | `docs/Pitch.md` | Testo del pitch di 2 minuti e mezzo (è anche il testo dei sottotitoli del video). |
 | `docs/Ricerca-servizi-simili.md` | Ricerca su servizi simili nel mondo, con le fonti. |
+| `docs/Guida-per-il-compagno.md` | Per il primo partecipante: che cosa resta da fare, passo per passo, con i testi da incollare in Claude. |
 | `docs/Consegna-finale.md` | **Da leggere per primo:** lista di controllo per la consegna e testi da incollare nella scheda. |
 | `docs/Stato-candidatura.md` | Stato del lavoro, regole del bando, decisioni prese, cose da fare. |
 | `CLAUDE.md` | Contesto del progetto per Claude (e per chi lo legge per la prima volta). |

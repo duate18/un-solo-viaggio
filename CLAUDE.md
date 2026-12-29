@@ -46,7 +46,7 @@ Chiesta dal secondo partecipante: pagina «più semplice, organizzata, utile e i
 - **Quattro parti:** calcolatore («Quanti viaggi risparmi?»), come funziona, prova guidata, domande frequenti. Tolte la fascetta in alto e la linea orizzontale dei passaggi.
 - **Prova guidata:** uno schermo alla volta (Maria, Anna, Segreteria), a sinistra la sola cosa da fare. Ogni scena ha `text` (due frasi), `more` (a richiesta) e `hint` (funzione dello stato). **Regola:** l'arancione che pulsa (`is-hint`) indica una sola azione alla volta; lo controlla test10.
 - **Aggiunte:** biglietto nel calendario (.ics, senza nomi di prestazioni) e su carta; riga sull'assistenza in «Prima di venire»; sezioni della console che si aprono (`fold`, `ui.open`).
-- **Consegna:** `docs/Consegna-finale.md` ha la lista di controllo e i testi per la scheda.
+- **Consegna:** `docs/Consegna-finale.md` ha la lista di controllo e i testi per la scheda. `docs/Guida-per-il-compagno.md` guida il primo partecipante passo per passo: se chiede che cosa manca, partire da lì.
 - Tutte le prove: `bash mockup/tools/test_all.sh`.
 
 ## Stato al 1° dicembre 2026
