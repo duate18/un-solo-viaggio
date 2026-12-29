@@ -32,7 +32,7 @@ Iscrizione e invio li fate voi. Qui non ci sono dati personali e non vanno aggiu
 | Scheda in PDF | circa 0,5 MB | allegato |
 | `mockup/Un-solo-viaggio_mockup.html` | circa 0,3 MB | allegato, dentro uno .zip (alcune caselle bloccano gli HTML) |
 | `pdf/Un-solo-viaggio_percorso-illustrato_v16.pdf` | circa 5 MB | allegato |
-| `video/Un-solo-viaggio_video-sottotitolato_v16.mp4` | circa 13 MB | link, provato da una finestra anonima |
+| `video/Un-solo-viaggio_video-sottotitolato_v16.mp4` | circa 11 MB | link, provato da una finestra anonima |
 
 **Prima di premere invia**
 - [ ] Aprire il mockup dallo .zip su un computer e su un telefono che non siano i vostri.
